@@ -30,6 +30,8 @@ jobs:
           npm run check:css
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Verify project publication rules
+        run: python3 -m unittest discover -s scripts -p test_build_site.py -v
       - name: Build site and refresh project artifacts
         run: python3 scripts/build_site.py
       - name: Upload site

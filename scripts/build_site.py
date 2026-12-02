@@ -10,6 +10,7 @@ from package_projects import ROOT, PROJECTS, artifacts, has_sources, maven_artif
 
 OUTPUT = ROOT / "_site"
 PUBLIC_DIRS = {"assets", "lessons", "exercises", "projects", "spring-introduccion"}
+HIDDEN_PROJECTS = {"pedidos-hexagonal"}
 
 
 def main():
@@ -24,6 +25,10 @@ def main():
         relative = Path(name)
         if name != "index.html" and relative.parts[0] not in PUBLIC_DIRS:
             continue
+        if relative.parts[0] == "projects" and len(relative.parts) > 1 and relative.parts[1] in HIDDEN_PROJECTS:
+            continue
+        if relative.name == "TEACHER_GUIDE.md":
+            continue
         source = ROOT / relative
         if source.is_symlink() or not source.is_file():
             continue
@@ -32,6 +37,8 @@ def main():
         shutil.copyfile(source, destination)
 
     for project in sorted(PROJECTS.iterdir()):
+        if project.name in HIDDEN_PROJECTS:
+            continue
         if not has_sources(project):
             continue
         page = OUTPUT / project.relative_to(ROOT) / "index.html"
