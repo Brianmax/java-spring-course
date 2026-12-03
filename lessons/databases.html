@@ -11,37 +11,37 @@
   <header class="chrome"><a href="../">Curso de Java</a><span>Bases de datos · de la compra al modelo de datos</span></header>
   <main class="deck" id="deck" tabindex="-1" aria-label="Presentación: bases de datos">
     <section class="slide" data-title="La compra de Ana">
-      <header class="slide-header"><div class="eyebrow">TECSUP · JAVA COURSE</div><h1>Ana quiere 3 cuadernos</h1></header>
+      <header class="slide-header academic-header"><div class="eyebrow">REGISTRO DE UNA COMPRA</div><h1>La compra de Ana</h1><p class="slide-subtitle">Tres cuadernos de S/ 12 forman el pedido A-17.</p></header>
       <div class="slide-body split">
         <div class="stack"><p class="lead">Ana quiere comprar <strong>3 cuadernos</strong>. Cada uno cuesta <strong>S/ 12</strong>.</p><p>Un <strong>pedido</strong> es el registro de quién compra, qué quiere, cuánto y cuánto pagará.</p></div>
         <div class="panel tint"><div class="label">Pedido A-17 · Ana</div><div class="fact"><span>Producto</span><strong>Cuaderno</strong></div><div class="fact"><span>Cantidad</span><strong>3 unidades</strong></div><div class="fact"><span>Precio por unidad</span><strong>S/ 12</strong></div><div class="fact"><span>3 × S/ 12</span><strong class="big blue">S/ 36</strong></div></div>
       </div>
     </section>
 
-    <section class="slide" data-title="Lo que ya podemos hacer" hidden>
-      <header class="slide-header"><div class="eyebrow">Punto de partida</div><h2>Java ya puede buscar un pedido</h2></header>
+    <section class="slide" data-title="La búsqueda en una lista de Java" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONSULTA DE PEDIDOS</div><h2>La búsqueda en una lista de Java</h2><p class="slide-subtitle">El programa ya puede recuperar un pedido mientras está en ejecución.</p></header>
       <div class="slide-body"><p class="lead">Guardamos dos registros en una lista del programa y buscamos el identificador A-17.</p>
         <div class="split wide-left"><div class="table-section"><strong class="table-title" id="memory-title">Lista en memoria</strong><p class="mobile-hint">Desliza o enfoca la tabla y usa las flechas para ver los detalles →</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="memory-title"><table><thead><tr><th>ID</th><th>Cliente</th><th>Detalle</th><th>Total</th></tr></thead><tbody><tr><td>A-17</td><td>Ana</td><td>3 cuadernos × S/ 12</td><td>S/ 36</td></tr><tr><td>A-18</td><td>Ana</td><td>1 mochila × S/ 45</td><td>S/ 45</td></tr></tbody></table></div></div><div class="panel tint"><div class="label">Buscar ID = A-17</div><p>Resultado: <strong>Ana · 3 cuadernos · S/ 36</strong>.</p><p class="small">La lista funciona mientras el programa conserva esos datos en memoria.</p></div></div>
       </div>
     </section>
 
-    <section class="slide" data-title="El reinicio" hidden>
-      <header class="slide-header"><div class="eyebrow">Necesidad concreta</div><h2>¿Qué ocurre al reiniciar?</h2></header>
+    <section class="slide" data-title="El reinicio de la aplicación" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONTINUIDAD DE LOS DATOS</div><h2>El reinicio de la aplicación</h2><p class="slide-subtitle">Los pedidos en memoria no permanecen al cerrar el programa.</p></header>
       <div class="slide-body"><div class="flow"><div class="panel tint"><div class="label">Antes · memoria del programa</div><p><strong>A-17</strong> · Ana · S/ 36<br><strong>A-18</strong> · Ana · S/ 45</p></div><div class="connector">Cerrar y abrir<br>el programa<b aria-hidden="true">→</b></div><div class="panel white"><div class="label">Después · lista nueva</div><p><strong>Vacía.</strong> Buscar A-17 ya no devuelve el registro anterior.</p></div></div><div class="callout">Un <strong>archivo</strong> también podría guardar los pedidos entre ejecuciones. Una base de datos agrega una forma organizada de almacenarlos, buscarlos y administrarlos mediante software especializado.</div></div>
     </section>
 
-    <section class="slide" data-title="Pedidos que permanecen" hidden>
-      <header class="slide-header"><div class="eyebrow">Del reinicio a los datos guardados</div><h2>Pedidos que permanecen</h2></header>
+    <section class="slide" data-title="Los datos guardados fuera del programa" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">ALMACENAMIENTO DE PEDIDOS</div><h2>Los datos guardados fuera del programa</h2><p class="slide-subtitle">Los pedidos pueden recuperarse después de un reinicio.</p></header>
       <div class="slide-body"><p class="lead">La lista de Java quedó vacía al reiniciar. Si la aplicación <strong>guarda</strong> los pedidos en una base de datos, podrá recuperarlos después.</p><div class="table-section"><strong class="table-title" id="saved-orders-title">Pedidos guardados · vista de la aplicación</strong><p class="mobile-hint">Desliza o enfoca esta vista y usa las flechas para ver los detalles →</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="saved-orders-title"><table><thead><tr><th>ID</th><th>Cliente</th><th>Detalle</th><th>Total</th></tr></thead><tbody><tr><td>A-17</td><td>Ana</td><td>3 cuadernos × S/ 12</td><td>S/ 36</td></tr><tr><td>A-18</td><td>Ana</td><td>1 mochila × S/ 45</td><td>S/ 45</td></tr></tbody></table></div></div><div class="callout">La aplicación puede volver a consultar estos pedidos porque los <strong>guardó fuera de la lista en memoria</strong>. Esta vista no indica todavía cómo están organizados dentro de la base de datos.</div></div>
     </section>
 
-    <section class="slide" data-title="¿Qué es una base de datos?" hidden>
-      <header class="slide-header"><div class="eyebrow">De los pedidos guardados a la idea</div><h2>¿Qué es una base de datos?</h2></header>
+    <section class="slide" data-title="La organización de datos persistentes" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">BASES DE DATOS</div><h2>La organización de datos persistentes</h2><p class="slide-subtitle">Una base de datos reúne información que puede guardarse y consultarse.</p></header>
       <div class="slide-body"><p class="lead">Es un <strong>conjunto de datos organizados y almacenados</strong> para buscarlos, actualizarlos y recuperarlos más adelante.</p><div class="flow"><div class="panel tint"><div class="label">Pedidos guardados</div><p><strong>A-17</strong> · Ana · 3 cuadernos · S/ 36<br><strong>A-18</strong> · Ana · 1 mochila · S/ 45</p></div><div class="connector">Reiniciar Java<br>y buscar A-17<b aria-hidden="true">→</b></div><div class="panel white"><div class="label">Pedido recuperado</div><p><strong>A-17</strong> · Ana · 3 cuadernos · S/ 36</p></div></div><div class="callout">La aplicación debe <strong>guardar</strong> los pedidos para encontrarlos tras reiniciar; una lista que solo estaba en memoria no se conserva por sí sola.</div></div>
     </section>
 
-    <section class="slide" data-title="Dos modelos de bases de datos" hidden>
-      <header class="slide-header"><div class="eyebrow">Organizar el mismo pedido</div><h2>Dos modelos de bases de datos</h2></header>
+    <section class="slide" data-title="El modelo relacional y los documentos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">MODELOS DE DATOS</div><h2>El modelo relacional y los documentos</h2><p class="slide-subtitle">El mismo pedido puede representarse mediante distintas organizaciones.</p></header>
       <div class="slide-body"><p class="lead">Podemos organizar estos pedidos en tablas conectadas o, por ejemplo, en documentos.</p>
         <div class="model-compare">
           <div class="panel white"><div class="label">Relacional · tablas conectadas</div>
@@ -70,70 +70,70 @@
       </div>
     </section>
 
-    <section class="slide" data-title="Datos repetidos" hidden>
-      <header class="slide-header"><div class="eyebrow">Modelo relacional · una sola tabla</div><h2>¿Qué pasa si actualizamos solo una copia?</h2></header>
+    <section class="slide" data-title="La duplicación de datos de contacto" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">MODELO RELACIONAL</div><h2>La duplicación de datos de contacto</h2><p class="slide-subtitle">Actualizar una sola copia puede dejar información contradictoria.</p></header>
       <div class="slide-body"><p class="lead">En este ejemplo de <strong>base de datos relacional</strong>, reunimos pedidos y clientes en una sola tabla. Ana cambia su correo de <strong>ana@tienda.pe</strong> a <strong>ana@nueva.pe</strong>, pero solo se actualiza A-17.</p><div class="table-section"><strong class="table-title" id="flat-title">Después del cambio · pedidos y clientes juntos</strong><p class="mobile-hint">Desliza o enfoca la tabla y usa las flechas para ver correos y detalles →</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="flat-title"><table class="flat-orders"><thead><tr><th>Pedido</th><th>Cliente</th><th>Correo copiado en el pedido</th><th>Detalle</th></tr></thead><tbody><tr><td>A-17</td><td>Ana</td><td class="key">ana@nueva.pe</td><td>3 cuadernos · S/ 36</td></tr><tr><td>A-18</td><td>Ana</td><td class="key">ana@tienda.pe</td><td>1 mochila · S/ 45</td></tr><tr><td>A-20</td><td>Luis</td><td>luis@tienda.pe</td><td>2 lapiceros · S/ 10</td></tr><tr><td>A-21</td><td>Luis</td><td>luis@tienda.pe</td><td>1 cuaderno · S/ 12</td></tr><tr><td>A-22</td><td>Luis</td><td>luis@tienda.pe</td><td>3 lapiceros · S/ 15</td></tr></tbody></table></div></div><div class="callout warn">A-18 conserva el correo anterior; actualizar ambas filas también funcionaría. En las siguientes diapositivas nos enfocaremos en <strong>separar Clientes y Pedidos</strong> dentro del modelo relacional para guardar el contacto una sola vez.</div></div>
     </section>
 
-    <section class="slide" data-title="Una clienta, dos pedidos" hidden>
-      <header class="slide-header"><div class="eyebrow">Organizar sin repetir el contacto</div><h2>Una clienta, dos pedidos</h2></header>
+    <section class="slide" data-title="La separación de clientes y pedidos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">MODELO RELACIONAL</div><h2>La separación de clientes y pedidos</h2><p class="slide-subtitle">Dos pedidos pueden referirse a los mismos datos de una clienta.</p></header>
       <div class="slide-body"><p class="lead">Veamos más de cerca la opción <strong>relacional</strong>: A-17 y A-18 son de Ana. Podemos guardar su contacto una vez y hacer que ambos pedidos señalen a la misma clienta.</p><div class="relations intro-relations"><div class="panel white table-section"><strong class="table-title" id="intro-orders-title">Pedidos</strong><p class="mobile-hint">Desliza o enfoca la tabla y usa las flechas para ver el detalle →</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="intro-orders-title"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Detalle</th></tr></thead><tbody><tr><td>A-17</td><td class="key">C-01</td><td>3 cuadernos · S/ 36</td></tr><tr><td>A-18</td><td class="key">C-01</td><td>1 mochila · S/ 45</td></tr></tbody></table></div></div><div class="connector">C-01 en cada pedido<br>señala a C-01 en Clientes<b aria-hidden="true">→</b></div><div class="panel tint table-section"><strong class="table-title" id="intro-clients-title">Clientes</strong><div class="table-wrap" tabindex="0" role="region" aria-labelledby="intro-clients-title"><table><thead><tr><th>ID</th><th>Nombre</th><th>Correo</th></tr></thead><tbody><tr><td class="key">C-01</td><td>Ana</td><td>ana@nueva.pe</td></tr></tbody></table></div></div></div><div class="callout">El correo actualizado de Ana vive en <strong>Clientes</strong>, no en cada pedido. Si vuelve a cambiar, no hay que corregir dos copias.</div></div>
     </section>
 
-    <section class="slide" data-title="Datos y gestor" hidden>
-      <header class="slide-header"><div class="eyebrow">Dos piezas distintas</div><h2>Datos y gestor: ¿qué hace cada uno?</h2></header>
+    <section class="slide" data-title="La base de datos y su gestor" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">DATOS Y SOFTWARE DE GESTIÓN</div><h2>La base de datos y su gestor</h2><p class="slide-subtitle">Los datos almacenados y el programa que los administra cumplen funciones distintas.</p></header>
       <div class="slide-body"><p class="lead">Ya organizamos A-17 y A-18 en Pedidos y a Ana en Clientes. Esas tablas describen los <strong>datos</strong>, no el programa que atiende a Java.</p><div class="split"><div class="panel tint"><div class="label">Base de datos · datos guardados</div><p><strong>Pedidos:</strong> A-17 · C-01 · S/ 36<br><strong>Clientes:</strong> C-01 · Ana</p></div><div class="panel white"><div class="label">Falta una pieza · software</div><p>¿Quién recibe de la aplicación Java la solicitud de guardar o recuperar A-17?</p></div></div><div class="callout">Diseñar las tablas <strong>no guarda automáticamente</strong> los pedidos de la lista en memoria: Java debe solicitar que se guarden.</div></div>
     </section>
 
-    <section class="slide" data-title="Sistema gestor de bases de datos" hidden>
-      <header class="slide-header"><div class="eyebrow">La pieza que atiende a Java</div><h2>¿Qué es un sistema gestor de bases de datos?</h2></header>
+    <section class="slide" data-title="El sistema gestor de bases de datos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">GESTIÓN DE BASES DE DATOS</div><h2>El sistema gestor de bases de datos</h2><p class="slide-subtitle">El gestor recibe solicitudes para guardar y recuperar información.</p></header>
       <div class="slide-body"><p class="lead">Un <strong>sistema gestor de bases de datos (SGBD)</strong> es el software que recibe solicitudes, comprueba el acceso y guarda o lee datos.</p><div class="flow"><div class="panel white"><div class="label">Aplicación Java</div><p>Solicita guardar el pedido <strong>A-17</strong>.</p></div><div class="connector">solicitud de guardar<b aria-hidden="true">→</b></div><div class="panel tint"><div class="label">Software · SGBD</div><p>Comprueba el acceso y guarda el pedido.</p></div><div class="connector">guarda A-17<b aria-hidden="true">→</b></div><div class="panel white"><div class="label">Base de datos guardada · tienda</div><p><strong>Pedidos:</strong> A-17 · C-01 · S/ 36<br><strong>Clientes:</strong> C-01 · Ana</p></div></div><p class="small">Después, Java puede pedirle al gestor que busque A-17; veremos un gestor concreto a continuación.</p></div>
     </section>
 
-    <section class="slide" data-title="MySQL Server y tienda" hidden>
-      <header class="slide-header"><div class="eyebrow">Un gestor concreto</div><h2>¿Quién recupera A-17?</h2></header>
+    <section class="slide" data-title="El servidor y la base tienda" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">MYSQL</div><h2>El servidor y la base tienda</h2><p class="slide-subtitle">MySQL Server atiende la consulta del pedido A-17 en la base tienda.</p></header>
       <div class="slide-body split"><div class="stack"><p class="lead"><strong>MySQL Server</strong> es un SGBD concreto en ejecución: recibe solicitudes, comprueba el acceso y lee o escribe datos.</p><div class="callout">El programa servidor no es la base de datos: <strong>tienda</strong> es el conjunto de datos almacenados que administra.</div><p class="small">Si MySQL Server se detiene o reinicia, las filas <strong>ya guardadas</strong> no se borran por eso; mientras esté apagado, Java no puede consultarlas.</p></div><div class="panel tint"><div class="label">Ejemplo · tienda</div><div class="fact"><span>Gestor en ejecución</span><strong>MySQL Server</strong></div><div class="fact"><span>Base de datos guardada</span><strong>tienda</strong></div><div class="fact"><span>Registro recuperado</span><strong>A-17 · Ana · S/ 36</strong></div></div></div>
     </section>
 
-    <section class="slide" data-title="Clientes del servidor" hidden>
-      <header class="slide-header"><div class="eyebrow">¿Quién hace la solicitud?</div><h2>Dos programas pueden pedir datos</h2></header>
+    <section class="slide" data-title="Los programas cliente" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">ACCESO AL SERVIDOR</div><h2>Los programas cliente</h2><p class="slide-subtitle">Java y Workbench pueden enviar solicitudes al mismo servidor.</p></header>
       <div class="slide-body"><p class="lead">Un <strong>cliente de base de datos</strong> es un programa que se conecta y solicita datos al servidor.</p><div class="client-map"><div class="panel white"><div class="label">Cliente gráfico</div><strong>MySQL Workbench</strong><p class="small">Una persona escribe consultas en su interfaz.</p></div><div class="connector">solicita datos<b aria-hidden="true">→</b></div><div class="panel white"><div class="label">Cliente de la tienda</div><strong>Aplicación Java</strong><p class="small">Solicita A-17 mediante un conector de base de datos.</p></div><div class="connector">solicita A-17<b aria-hidden="true">→</b></div><div class="panel tint server-node"><div class="label">Un mismo destino</div><strong>MySQL Server</strong><p class="small">Consulta los datos de <strong>tienda</strong>.</p></div></div><div class="callout">Aquí «cliente» significa <strong>programa que consulta</strong>; Ana es una compradora guardada en la tabla Clientes, no un cliente de conexión.</div></div>
     </section>
 
-    <section class="slide" data-title="Conexión y respuesta" hidden>
-      <header class="slide-header"><div class="eyebrow">Una conexión de ejemplo</div><h2>¿Cómo llega la respuesta A-17?</h2></header>
+    <section class="slide" data-title="El recorrido de una consulta" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONEXIÓN A LA BASE DE DATOS</div><h2>El recorrido de una consulta</h2><p class="slide-subtitle">La solicitud y la respuesta viajan por una conexión con el servidor.</p></header>
       <div class="slide-body"><div class="panel tint small"><strong>Configurar:</strong> servidor <strong>localhost</strong> (este equipo; también podría ser otro) · puerto TCP <strong>3306</strong> (predeterminado en MySQL, configurable) · base <strong>tienda</strong> · usuario y contraseña autorizados (solo ilustrativos).</div><div class="exchange"><div class="panel white"><div class="label">1 · Cliente</div><p>Se conecta con sus credenciales; al obtener acceso, envía una consulta SQL para buscar A-17 y el nombre de su cliente.</p></div><div class="connector">credenciales;<br>luego consulta<b aria-hidden="true">→</b></div><div class="panel tint"><div class="label">2 · MySQL Server</div><p>Autentica primero y, si permite el acceso, consulta <strong>tienda</strong>.</p></div><div class="panel tint return-server"><div class="label">3 · Servidor devuelve</div><p>Envía el resultado al cliente.</p></div><div class="connector return-arrow">respuesta<b aria-hidden="true">←</b></div><div class="panel white return-client"><div class="label">4 · Cliente recibe</div><p>Resultado: <strong>A-17 · Ana</strong>.</p></div></div><p class="small">Más adelante escribiremos la consulta en SQL; aquí seguimos el recorrido de ida y vuelta.</p></div>
     </section>
 
-    <section class="slide" data-title="Workbench no es el servidor" hidden>
-      <header class="slide-header"><div class="eyebrow">Evitar una confusión</div><h2>¿Cerrar Workbench apaga MySQL?</h2></header>
+    <section class="slide" data-title="Workbench y MySQL Server" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">HERRAMIENTAS DE MYSQL</div><h2>Workbench y MySQL Server</h2><p class="slide-subtitle">Cerrar el cliente Workbench no equivale a apagar el servidor.</p></header>
       <div class="slide-body"><p class="lead"><strong>No:</strong> MySQL Workbench es una aplicación cliente, no MySQL Server ni la base de datos <strong>tienda</strong>.</p><div class="split"><div class="panel tint"><div class="label">Antes · servidor en ejecución</div><p>Workbench abierto → consulta A-17.<br>Aplicación Java → consulta A-17.</p></div><div class="panel white"><div class="label">Después · Workbench cerrado</div><p>Workbench ya no consulta.<br><strong>Java aún puede consultar</strong> si MySQL Server sigue en ejecución.</p></div></div><div class="callout warn">Si se detiene MySQL Server, Workbench y Java pierden acceso; <strong>los datos ya guardados no se borran por apagarlo</strong>. Instalar Workbench no garantiza que el servidor esté instalado o iniciado.</div></div>
     </section>
 
-    <section class="slide" data-title="Ruta de la lección" hidden>
-      <header class="slide-header"><div class="eyebrow">TECSUP · JAVA COURSE</div><h2>¿Cómo organizar los datos de la tienda?</h2></header>
+    <section class="slide" data-title="La ruta de aprendizaje" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">MODELOS Y CONSULTAS</div><h2>La ruta de aprendizaje</h2><p class="slide-subtitle">La organización de los datos orienta las consultas de la tienda.</p></header>
       <div class="slide-body"><p class="lead">Ya vimos cómo un cliente recupera A-17 desde el servidor. Ahora veremos cómo organizar <strong>pedidos, clientes y productos</strong> dentro de los datos.</p><div class="route"><div class="panel"><div class="label">01 · Relacional</div><p>Clientes y pedidos en tablas conectadas.</p></div><div class="panel"><div class="label">02 · No relacional</div><p>Productos con detalles distintos en documentos; otros modelos para otros accesos.</p></div><div class="panel"><div class="label">03 · Elegir</div><p>Comparar consultas, cambios e integridad según el problema.</p></div></div></div>
     </section>
 
-    <section class="slide" data-title="Tablas relacionadas" hidden>
-      <header class="slide-header"><div class="eyebrow">Modelo relacional</div><h2>¿Cómo se relacionan Clientes y Pedidos?</h2></header>
+    <section class="slide" data-title="Las tablas Clientes y Pedidos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">MODELO RELACIONAL</div><h2>Las tablas Clientes y Pedidos</h2><p class="slide-subtitle">Un identificador permite relacionar los registros de ambas tablas.</p></header>
       <div class="slide-body"><p class="small">En vez de copiar el contacto en cada pedido, se guarda en <strong>Clientes</strong> y se identifica a Ana como C-01. Cada fila es un registro y cada columna describe un dato.</p><div class="relations"><div class="panel white table-section"><strong class="table-title" id="clients-title">Clientes</strong><div class="table-wrap" tabindex="0" role="region" aria-labelledby="clients-title"><table><thead><tr><th>ID · clave primaria</th><th>Nombre</th><th>Correo</th></tr></thead><tbody><tr><td class="key">C-01</td><td>Ana</td><td>ana@nueva.pe</td></tr></tbody></table></div></div><div class="connector">C-01 coincide con cliente_id<b aria-hidden="true">→</b></div><div class="panel white table-section"><strong class="table-title" id="orders-title">Pedidos</strong><p class="mobile-hint">Desliza o enfoca la tabla y usa las flechas para ver detalle y total →</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="orders-title"><table><thead><tr><th>ID · clave primaria</th><th>cliente_id · clave foránea</th><th>Detalle</th><th>Total</th></tr></thead><tbody><tr><td class="key">A-17</td><td class="key">C-01</td><td>3 cuadernos × S/ 12</td><td>S/ 36</td></tr><tr><td class="key">A-18</td><td class="key">C-01</td><td>1 mochila × S/ 45</td><td>S/ 45</td></tr></tbody></table></div></div></div><div class="callout">La <strong>clave primaria</strong> identifica una fila; la <strong>clave foránea</strong> señala la fila relacionada. Otros datos, como el detalle del pedido, pueden repetirse cuando corresponde.</div></div>
     </section>
 
-    <section class="slide" data-title="Dentro de la base tienda" hidden>
-      <header class="slide-header"><div class="eyebrow">Ubicar las tablas</div><h2>¿Dónde viven Clientes y Pedidos?</h2></header>
+    <section class="slide" data-title="Las tablas dentro de tienda" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">ORGANIZACIÓN DE LA BASE</div><h2>Las tablas dentro de tienda</h2><p class="slide-subtitle">Clientes y Pedidos pertenecen a la misma base de datos.</p></header>
       <div class="slide-body"><div class="hierarchy"><div class="label">MySQL Server · puede administrar varias bases de datos</div><div class="hierarchy-inner"><strong>Base de datos tienda</strong><div class="hierarchy-tables"><div class="panel white"><div class="label">Tabla Clientes</div><p class="small"><strong>Columnas (campos):</strong> id, nombre, correo</p><p class="small"><strong>Fila (registro):</strong> C-01 · Ana · ana@nueva.pe</p></div><div class="panel white"><div class="label">Tabla Pedidos</div><p class="small"><strong>Columnas (campos):</strong> id, cliente_id, detalle, total</p><p class="small"><strong>Fila (registro):</strong> A-17 · C-01 · 3 cuadernos · S/ 36</p></div></div></div></div><div class="callout"><strong>Relación:</strong> Pedidos.cliente_id = <strong>C-01</strong> apunta a Clientes.id = <strong>C-01</strong> (Ana). Ambas tablas pertenecen a <strong>tienda</strong>; la siguiente consulta reunirá sus datos.</div></div>
     </section>
 
-    <section class="slide" data-title="Por qué unir tablas" hidden>
-      <header class="slide-header"><div class="eyebrow">De las tablas relacionadas a una respuesta</div><h2>¿Cómo encontrar a Ana desde A-17?</h2></header>
+    <section class="slide" data-title="La combinación de clientes y pedidos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONSULTAS RELACIONALES</div><h2>La combinación de clientes y pedidos</h2><p class="slide-subtitle">La consulta reúne el pedido A-17 con los datos de Ana.</p></header>
       <div class="slide-body"><p class="lead">El pedido guarda el identificador de Ana, pero su nombre está en otra tabla. Queremos mostrar <strong>A-17 · Ana · S/ 36</strong> en una sola consulta.</p>
         <div class="join-source-map" role="group" aria-label="Pedido A-17 y cliente Ana conectados mediante el identificador C-01"><div class="join-source"><span class="join-tag">Tabla Pedidos</span><strong>A-17</strong><span>cliente_id = <b>C-01</b></span><span>Total S/ 36</span></div><div class="join-link"><span>¿mismo ID?</span><svg viewBox="0 0 180 70" role="img" aria-labelledby="join-link-title join-link-desc"><title id="join-link-title">Conexión por identificador</title><desc id="join-link-desc">C-01 en Pedidos apunta a C-01 en Clientes.</desc><path d="M8 35 H158"/><path d="m146 22 14 13-14 13"/><circle cx="36" cy="35" r="20"/><circle cx="145" cy="35" r="20"/><text x="36" y="40">C-01</text><text x="145" y="40">C-01</text></svg></div><div class="join-source"><span class="join-tag">Tabla Clientes</span><strong>C-01</strong><span>Ana · ana@nueva.pe</span><span>Dato de contacto</span></div></div>
         <div class="callout">Un <strong>JOIN</strong> permite consultar juntas filas que se relacionan mediante un valor coincidente. Primero veremos qué significa “coincidir”; después, cómo cambia el resultado según el tipo de JOIN.</div></div>
     </section>
 
-    <section class="slide join-bridge-example" data-title="La regla de coincidencia" hidden>
-      <header class="slide-header"><div class="eyebrow">La idea antes del SQL</div><h2>El identificador funciona como puente</h2></header>
+    <section class="slide join-bridge-example" data-title="La coincidencia de identificadores" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">RELACIÓN ENTRE TABLAS</div><h2>La coincidencia de identificadores</h2><p class="slide-subtitle">El identificador de cliente conecta cada pedido con su cliente.</p></header>
       <div class="slide-body"><p class="lead">Comparamos <strong>Pedidos.cliente_id</strong> con <strong>Clientes.id</strong>. Cada pedido se une con el cliente que tiene el mismo identificador.</p>
         <div class="join-bridge-inputs">
           <div class="table-section"><strong class="table-title" id="bridge-orders-title">Pedidos</strong><div class="table-wrap" tabindex="0" role="region" aria-labelledby="bridge-orders-title"><table><thead><tr><th scope="col">id</th><th scope="col">cliente_id</th></tr></thead><tbody><tr><td>A-17</td><td class="key">C-01</td></tr><tr><td>A-18</td><td class="key">C-01</td></tr><tr><td>A-20</td><td class="key">C-02</td></tr></tbody></table></div></div>
@@ -144,8 +144,8 @@
       </div>
     </section>
 
-    <section class="slide" data-title="Consultar la relación" hidden>
-      <header class="slide-header"><div class="eyebrow">Primer tipo · conservar pares coincidentes</div><h2>INNER JOIN devuelve los encuentros</h2></header>
+    <section class="slide" data-title="La combinación con INNER JOIN" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONSULTAS SQL</div><h2>La combinación con INNER JOIN</h2><p class="slide-subtitle">El resultado conserva los pares que cumplen la condición de coincidencia.</p></header>
       <div class="slide-body"><p class="lead">Con <strong>INNER JOIN</strong>, solo aparecen pedidos cuyo <code>cliente_id</code> encuentra un <code>id</code> igual en Clientes.</p><div class="join-inner-layout"><div class="join-code"><span class="code-label">Consulta MySQL · buscar el pedido A-17</span><pre><code><span class="tok-keyword">SELECT</span> p.id, c.nombre, p.total
 <span class="tok-keyword">FROM</span> Pedidos <span class="tok-keyword">AS</span> p
 <span class="tok-keyword">INNER JOIN</span> Clientes <span class="tok-keyword">AS</span> c
@@ -153,38 +153,38 @@
 <span class="tok-keyword">WHERE</span> p.id = <span class="tok-string">'A-17'</span>;</code></pre><p class="small">En MySQL, <code>JOIN</code> sin palabra adicional equivale a <code>INNER JOIN</code>.</p></div><div class="join-result-card"><span class="join-tag">Coincide C-01 = C-01</span><div class="join-result-row"><b>A-17</b><span>Ana</span><strong>S/ 36</strong></div><span class="join-emitted">→ una fila en el resultado</span></div></div><p class="small">El modelo relacional organiza los datos; SQL permite consultarlos. Esta consulta no es código Java.</p></div>
     </section>
 
-    <section class="slide" data-title="Una coincidencia puede repetirse" hidden>
-      <header class="slide-header"><div class="eyebrow">Seguir cada fila coincidente</div><h2>Dos pedidos de Ana producen dos filas</h2></header>
+    <section class="slide" data-title="La multiplicidad de coincidencias" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONSULTAS SQL</div><h2>La multiplicidad de coincidencias</h2><p class="slide-subtitle">Dos pedidos de Ana producen dos filas en el resultado.</p></header>
       <div class="slide-body"><p class="lead">Un JOIN produce <strong>una fila por cada pareja que cumple la regla</strong>; no pega cada cliente una sola vez.</p><div class="join-fanout"><div class="join-fanout-source"><span class="join-table-head">Pedidos</span><div class="join-fanout-row"><b>A-17</b><span>cliente_id C-01</span></div><div class="join-fanout-row"><b>A-18</b><span>cliente_id C-01</span></div></div><svg viewBox="0 0 180 150" role="img" aria-labelledby="fan-title fan-desc"><title id="fan-title">Un cliente coincide con dos pedidos</title><desc id="fan-desc">Dos pedidos con cliente_id C-01 se unen al registro de Ana. El resultado conserva una fila para cada pedido.</desc><path d="M0 28 C84 28 82 75 173 75"/><path d="M0 122 C84 122 82 75 173 75"/><path d="m160 63 14 12-14 12"/><text x="25" y="22">C-01</text><text x="25" y="145">C-01</text></svg><div class="join-fanout-target"><span class="join-table-head">Resultado</span><div class="join-fanout-row"><b>A-17</b><span>Ana</span></div><div class="join-fanout-row"><b>A-18</b><span>Ana</span></div></div></div><div class="callout">Ana aparece en ambas filas porque cada pedido es una coincidencia distinta: <strong>una clienta → varios pedidos</strong>.</div></div>
     </section>
 
-    <section class="slide" data-title="LEFT JOIN: conservar la izquierda" hidden>
-      <header class="slide-header"><div class="eyebrow">Segundo tipo · conservar todas las filas de una tabla</div><h2>LEFT JOIN no pierde clientes sin pedidos</h2></header>
+    <section class="slide" data-title="La combinación con LEFT JOIN" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONSULTAS SQL</div><h2>La combinación con LEFT JOIN</h2><p class="slide-subtitle">El resultado conserva todas las filas de la tabla izquierda.</p></header>
       <div class="slide-body"><p class="lead">Agregamos a <strong>Rosa (C-03)</strong>, quien todavía no hizo pedidos. LEFT JOIN mantiene a toda persona de Clientes y agrega el pedido cuando existe.</p><div class="join-outer-layout"><div class="join-left-visual"><div class="join-table-head">Clientes · lado izquierdo</div><div class="join-outer-row"><b>C-01</b><span>Ana</span><em>→ A-17, A-18</em></div><div class="join-outer-row"><b>C-02</b><span>Luis</span><em>→ A-20</em></div><div class="join-outer-row unmatched"><b>C-03</b><span>Rosa</span><em>→ sin pedido</em></div></div><div class="join-output"><div class="join-table-head">Resultado LEFT JOIN</div><div class="join-result-row"><b>Ana</b><span>A-17 / A-18</span></div><div class="join-result-row"><b>Luis</b><span>A-20</span></div><div class="join-result-row unmatched"><b>Rosa</b><span class="null-value">NULL · no hay pedido</span></div></div></div><div class="join-rule"><strong>FROM Clientes c LEFT JOIN Pedidos p ON p.cliente_id = c.id</strong><span>Se conserva cada fila de la tabla escrita después de FROM.</span></div></div>
     </section>
 
-    <section class="slide" data-title="RIGHT JOIN: conservar la derecha" hidden>
-      <header class="slide-header"><div class="eyebrow">El mismo principio, desde el otro lado</div><h2>RIGHT JOIN conserva todas las filas derechas</h2></header>
+    <section class="slide" data-title="La combinación con RIGHT JOIN" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONSULTAS SQL</div><h2>La combinación con RIGHT JOIN</h2><p class="slide-subtitle">El resultado conserva todas las filas de la tabla derecha.</p></header>
       <div class="slide-body"><p class="lead">Con <strong>Clientes RIGHT JOIN Pedidos</strong>, se conserva cada pedido. Si todos tienen un cliente válido, no aparece ninguna persona sin pedidos.</p><div class="join-side-switch"><div class="join-side left-muted"><span>LEFT</span><strong>Clientes</strong><small>todas sus filas permanecen</small></div><div class="join-side-arrow" aria-hidden="true">⇄</div><div class="join-side right-kept"><span>RIGHT</span><strong>Pedidos</strong><small>todas sus filas permanecen</small></div></div><div class="join-mini-sql"><code>FROM Clientes c RIGHT JOIN Pedidos p ON p.cliente_id = c.id</code></div><div class="callout">RIGHT JOIN es el espejo de LEFT JOIN: cambiar el orden de las tablas suele expresar lo mismo con LEFT JOIN, que muchas personas encuentran más fácil de leer. Con una clave foránea válida, todo pedido ya tiene cliente.</div></div>
     </section>
 
-    <section class="slide" data-title="FULL OUTER JOIN: conservar ambos lados" hidden>
-      <header class="slide-header"><div class="eyebrow">La unión conceptual de LEFT y RIGHT</div><h2>FULL OUTER JOIN conserva todo de ambos lados</h2></header>
+    <section class="slide" data-title="La combinación con FULL OUTER JOIN" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONSULTAS SQL</div><h2>La combinación con FULL OUTER JOIN</h2><p class="slide-subtitle">El resultado conserva las filas de ambos lados, incluso sin coincidencia.</p></header>
       <div class="slide-body"><p class="lead">Incluye coincidencias, personas sin pedido y—si los datos lo permiten—pedidos sin cliente correspondiente.</p><div class="join-full-visual" role="img" aria-label="FULL OUTER JOIN incluye coincidencias en el centro y filas sin pareja a ambos lados; las columnas del lado ausente se completan con NULL."><div class="join-full-lane"><b>Clientes</b><span class="join-match">C-01 Ana ───── A-17</span><span class="join-left-only">C-03 Rosa ─── NULL</span></div><div class="join-full-center"><span>FULL</span><small>todas las filas</small></div><div class="join-full-lane"><b>Pedidos</b><span class="join-match">C-01 ───── A-17</span><span class="join-right-only">NULL ─── A-99 sin cliente</span></div></div><div class="callout warn"><strong>MySQL no ofrece FULL OUTER JOIN directamente.</strong> Este es el resultado conceptual, no una consulta ejecutable de MySQL. Con una clave foránea aplicada, normalmente no se puede guardar un pedido huérfano como A-99.</div></div>
     </section>
 
-    <section class="slide" data-title="CROSS JOIN: todas las combinaciones" hidden>
-      <header class="slide-header"><div class="eyebrow">Sin condición de coincidencia</div><h2>CROSS JOIN combina cada fila con todas</h2></header>
+    <section class="slide" data-title="El producto cartesiano con CROSS JOIN" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONSULTAS SQL</div><h2>El producto cartesiano con CROSS JOIN</h2><p class="slide-subtitle">Cada fila se combina con todas las filas de la otra tabla.</p></header>
       <div class="slide-body"><p class="lead">Dos tamaños de cuaderno y tres colores generan <strong>2 × 3 = 6 combinaciones</strong>. No se busca una clave coincidente.</p><div class="join-cross-layout"><div class="join-cross-input"><span class="join-table-head">Tamaños · 2 filas</span><span>Pequeño</span><span>Grande</span></div><div class="join-cross-mark" aria-label="se combina con">×</div><div class="join-cross-input"><span class="join-table-head">Colores · 3 filas</span><span>Azul</span><span>Rojo</span><span>Verde</span></div><div class="join-cross-arrow" aria-hidden="true">→</div><div class="join-cross-result"><span class="join-table-head">6 combinaciones</span><div>Pequeño · Azul</div><div>Pequeño · Rojo</div><div>Pequeño · Verde</div><div>Grande · Azul</div><div>Grande · Rojo</div><div>Grande · Verde</div></div></div><div class="callout">Sirve cuando se necesitan todas las combinaciones. Con 100 filas en una tabla y 200 en otra, puede producir <strong>20 000 filas</strong>.</div></div>
     </section>
 
-    <section class="slide" data-title="SELF JOIN: una tabla con dos papeles" hidden>
-      <header class="slide-header"><div class="eyebrow">Una tabla, dos papeles</div><h2>SELF JOIN relaciona filas de la misma tabla</h2></header>
+    <section class="slide" data-title="La relación de una tabla consigo misma" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CONSULTAS SQL</div><h2>La relación de una tabla consigo misma</h2><p class="slide-subtitle">SELF JOIN asigna dos papeles a una misma tabla.</p></header>
       <div class="slide-body"><p class="lead">En <strong>Empleados</strong>, una fila puede guardar el ID de su gerente. Consultamos la tabla dos veces: una como empleado y otra como gerente.</p><div class="join-self-layout"><div class="join-self-table"><div class="join-table-head">Empleados</div><div class="join-self-row"><b>id 7</b><span>Lucía</span><small>gerente_id 2</small></div><div class="join-self-row"><b>id 2</b><span>Marco</span><small>gerente_id NULL</small></div></div><svg viewBox="0 0 190 150" role="img" aria-labelledby="self-title self-desc"><title id="self-title">Lucía apunta a su gerente Marco</title><desc id="self-desc">gerente_id 2 de Lucía coincide con id 2 de Marco dentro de Empleados.</desc><path d="M12 38 C130 38 40 112 178 112"/><path d="m165 101 14 11-14 11"/><text x="54" y="31">gerente_id = id</text></svg><div class="join-self-result"><span class="join-table-head">Resultado</span><strong>Lucía → Marco</strong><small>empleada · gerente</small></div></div><div class="join-rule"><strong>FROM Empleados e JOIN Empleados g ON e.gerente_id = g.id</strong><span>Los alias <code>e</code> y <code>g</code> nombran cada papel de la misma tabla.</span></div></div>
     </section>
 
-    <section class="slide" data-title="ON y WHERE en LEFT JOIN" hidden>
-      <header class="slide-header"><div class="eyebrow">Un detalle que cambia el resultado</div><h2>ON y WHERE no filtran en el mismo momento</h2></header>
+    <section class="slide" data-title="Las condiciones ON y WHERE en LEFT JOIN" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">FILTROS EN SQL</div><h2>Las condiciones ON y WHERE en LEFT JOIN</h2><p class="slide-subtitle">La posición del filtro puede cambiar qué filas se conservan.</p></header>
       <div class="slide-body"><p class="lead">Queremos todas las personas y, si tienen uno, un pedido pagado. La ubicación del filtro determina si Rosa permanece.</p><div class="join-filter-compare"><div class="join-filter-card"><span class="join-tag">Filtro en ON</span><pre><code><span class="tok-keyword">LEFT JOIN</span> Pedidos p
   <span class="tok-keyword">ON</span> p.cliente_id = c.id
  <span class="tok-keyword">AND</span> p.estado = <span class="tok-string">'PAGADO'</span></code></pre><div class="join-filter-result">Rosa sigue · pedido <strong>NULL</strong></div><small>Solo se consideran coincidencias de pedidos pagados.</small></div><div class="join-filter-card"><span class="join-tag">Filtro en WHERE</span><pre><code><span class="tok-keyword">LEFT JOIN</span> Pedidos p
@@ -192,32 +192,32 @@
 <span class="tok-keyword">WHERE</span> p.estado = <span class="tok-string">'PAGADO'</span></code></pre><div class="join-filter-result removed">Rosa ya no aparece</div><small>WHERE descarta la fila cuyo estado es NULL.</small></div></div><div class="callout">Regla práctica: <strong>ON</strong> define qué cuenta como pareja; <strong>WHERE</strong> filtra las filas del resultado. En LEFT JOIN, filtrar la tabla derecha en WHERE puede quitar las filas sin pareja.</div></div>
     </section>
 
-    <section class="slide" data-title="Elegir y predecir un JOIN" hidden>
-      <header class="slide-header"><div class="eyebrow">Resumen y práctica · volver a A-17</div><h2>Antes de ejecutar: ¿qué filas deben sobrevivir?</h2></header>
+    <section class="slide" data-title="La elección del tipo de JOIN" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">PRÁCTICA DE CONSULTAS</div><h2>La elección del tipo de JOIN</h2><p class="slide-subtitle">La predicción de las filas permite comprobar el resultado esperado.</p></header>
       <div class="slide-body"><div class="join-decision-map"><div class="join-decision-start">¿Qué filas necesitas conservar?</div><div class="join-decision-branches"><div><b>Solo parejas coincidentes</b><strong>INNER JOIN</strong></div><div><b>Todas las filas de la izquierda</b><strong>LEFT JOIN</strong></div><div><b>Todas las filas de la derecha</b><strong>RIGHT JOIN</strong></div><div><b>Filas de ambos lados</b><strong>FULL OUTER*</strong></div><div><b>Todas las combinaciones</b><strong>CROSS JOIN</strong></div></div></div><div class="exercise join-exercise"><div class="panel tint"><div class="label">Objetivo</div><p>Con Clientes (Ana C-01, Luis C-02, Rosa C-03) y Pedidos (A-17/C-01, A-18/C-01, A-20/C-02), predice los resultados.</p></div><div class="panel"><div class="label">Tu entrega</div><p>Elige un JOIN para listar todas las personas aunque no tengan pedidos y dibuja las filas resultantes.</p></div><div class="panel"><div class="label">Restricciones</div><p>Marca <strong>NULL</strong> donde no hay pedido. Explica por qué Ana aparece dos veces y por qué MySQL no ejecuta FULL OUTER JOIN directamente.</p></div><div class="panel"><div class="label">Desafío opcional</div><p>Agrega un filtro de estado y predice cómo cambia Rosa si lo pones en ON o en WHERE.</p></div></div><p class="small">*FULL OUTER JOIN conserva ambos lados como concepto; MySQL requiere otra forma de construir ese resultado.</p></div>
     </section>
 
-    <section class="slide" data-title="Integridad configurada" hidden>
-      <header class="slide-header"><div class="eyebrow">Cuándo ayuda el modelo</div><h2>¿Qué pasa si el cliente C-99 no existe?</h2></header>
+    <section class="slide" data-title="Las restricciones entre clientes y pedidos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">INTEGRIDAD REFERENCIAL</div><h2>Las restricciones entre clientes y pedidos</h2><p class="slide-subtitle">Las reglas configuradas pueden impedir referencias a clientes inexistentes.</p></header>
       <div class="slide-body"><p class="lead">La tienda intenta guardar el pedido A-19 con <strong>cliente_id C-99</strong>, pero en Clientes figuran C-01 y C-02, no C-99.</p><div class="flow"><div class="panel white"><div class="label">Pedido propuesto</div><p><strong>A-19</strong><br>cliente_id = C-99</p></div><div class="connector">buscar C-99<br>en Clientes<b aria-hidden="true">→</b></div><div class="panel white"><div class="label">Clientes</div><p><strong>C-01</strong> · Ana<br><strong>C-02</strong> · Luis</p></div><div class="connector">C-99 no existe<b aria-hidden="true">→</b></div><div class="panel tint"><div class="label">Regla configurada</div><p>La <strong>clave foránea</strong> rechaza A-19.</p></div></div><div class="callout warn">La integridad <strong>no aparece solo por usar tablas</strong>: hay que definir y mantener las restricciones adecuadas. Otros motores y modelos también ofrecen mecanismos de integridad.</div></div>
     </section>
 
-    <section class="slide" data-title="Catálogo variable" hidden>
-      <header class="slide-header"><div class="eyebrow">De los pedidos al catálogo</div><h2>¿Cómo describimos productos distintos?</h2></header>
+    <section class="slide" data-title="La variedad de atributos de productos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">DATOS DEL CATÁLOGO</div><h2>La variedad de atributos de productos</h2><p class="slide-subtitle">Productos diferentes pueden necesitar descripciones distintas.</p></header>
       <div class="slide-body"><p class="lead">A-17 tiene 3 cuadernos y A-18 una mochila. En el catálogo, <strong>páginas</strong> describe al cuaderno y <strong>capacidad</strong> describe a la mochila.</p>
         <div class="table-section"><strong class="table-title" id="catalog-title">Catálogo · una tabla para ambos productos</strong><p class="mobile-hint">Desliza o enfoca la tabla y usa las flechas para ver todas las columnas →</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="catalog-title"><table><thead><tr><th scope="col">Producto</th><th scope="col">Precio</th><th scope="col">Páginas</th><th scope="col">Capacidad</th></tr></thead><tbody><tr><td>P-01 · Cuaderno</td><td>S/ 12</td><td>80 páginas</td><td>No aplica</td></tr><tr><td>P-02 · Mochila</td><td>S/ 45</td><td>No aplica</td><td>20 L</td></tr></tbody></table></div></div>
         <div class="callout">La tabla <strong>funciona</strong>, pero no todas sus columnas aplican a cada producto. Ahora veremos cómo <strong>MongoDB</strong> organiza estos productos en documentos; después veremos los ejemplos.</div></div>
     </section>
 
-    <section class="slide" data-title="MongoDB y el catálogo" hidden>
-      <header class="slide-header"><div class="eyebrow">Otra forma de organizar el catálogo</div><h2>MongoDB guarda documentos</h2></header>
+    <section class="slide" data-title="MongoDB y los documentos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">BASES DE DATOS DOCUMENTALES</div><h2>MongoDB y los documentos</h2><p class="slide-subtitle">MongoDB organiza los datos del catálogo en documentos.</p></header>
       <div class="slide-body"><p class="lead"><strong>MongoDB</strong> es un programa gestor de bases de datos (SGBD) que organiza datos en <strong>documentos</strong> en lugar de filas de una tabla.</p>
         <div class="hierarchy"><div class="label">MongoDB · gestor</div><div class="hierarchy-inner"><strong>Base de datos catalogo</strong> <span class="small">· ejemplo distinto de tienda en MySQL</span><div class="hierarchy-inner"><strong>Colección productos</strong><div class="hierarchy-tables"><div class="panel white"><div class="label">Documento P-01 · cuaderno</div><p class="small">S/ 12 · 80 páginas</p></div><div class="panel white"><div class="label">Documento P-02 · mochila</div><p class="small">S/ 45 · 20 L de capacidad</p></div></div></div></div></div>
         <div class="callout">Cada documento reúne datos comunes (nombre y precio) y su dato propio (páginas o capacidad). MongoDB los almacena en <strong>BSON, un formato binario</strong>; en la siguiente diapositiva veremos esos datos como <strong>JSON</strong> legible.</div></div>
     </section>
 
-    <section class="slide" data-title="Documentos de productos" hidden>
-      <header class="slide-header"><div class="eyebrow">Una opción no relacional</div><h2>Un documento por producto</h2></header>
+    <section class="slide" data-title="La representación de un producto" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">MODELO DOCUMENTAL</div><h2>La representación de un producto</h2><p class="slide-subtitle">Cada documento reúne los datos de un producto.</p></header>
       <div class="slide-body"><p class="small">Estos son dos documentos de la colección <strong>productos</strong> en MongoDB: cada uno agrupa nombre, precio y su dato particular. “No relacional” incluye también otros modelos.</p><div class="documents"><div><span class="code-label">Producto P-01 · cuaderno</span><pre><code>{
   <span class="tok-string">"_id"</span>: <span class="tok-string">"P-01"</span>,
   <span class="tok-string">"nombre"</span>: <span class="tok-string">"Cuaderno"</span>,
@@ -231,28 +231,28 @@
 }</code></pre></div></div><div class="callout"><strong>_id</strong> identifica cada documento. Aquí mostramos los datos como <strong>JSON legible</strong>; MongoDB los guarda internamente en BSON, no como estos bloques de texto.</div></div>
     </section>
 
-    <section class="slide" data-title="Otros modelos no relacionales" hidden>
-      <header class="slide-header"><div class="eyebrow">Además de documentos</div><h2>Clave-valor y grafos: otras opciones</h2></header>
+    <section class="slide" data-title="Clave-valor y grafos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">MODELOS NO RELACIONALES</div><h2>Clave-valor y grafos</h2><p class="slide-subtitle">Otros modelos organizan los datos según distintas necesidades.</p></header>
       <div class="slide-body"><p class="lead">El catálogo variable favorece explorar documentos; otras necesidades de la misma tienda piden otras formas de acceso.</p><div class="split"><div class="panel tint"><div class="label">Clave → valor</div><p><strong>carrito:C-01</strong> → [P-01, P-02]</p><p class="small">Útil si la aplicación necesita recuperar rápidamente un carrito por una clave conocida.</p></div><div class="panel white"><div class="label">Grafo · nodos y relaciones</div><p><strong>Ana (C-01)</strong> —hizo→ <strong>Pedido A-17</strong></p><p class="small">Útil para recorrer relaciones entre clientes y pedidos, por ejemplo al explorar compras relacionadas.</p></div></div><div class="callout">No todos los sistemas no relacionales guardan documentos. Sus consultas, transacciones y relaciones dependen del motor y del diseño: no se puede afirmar que “ninguno hace JOIN”.</div></div>
     </section>
 
-    <section class="slide" data-title="Comparación justa" hidden>
-      <header class="slide-header"><div class="eyebrow">Pedidos y clientes · catálogo variable</div><h2>¿Cuándo convienen tablas o documentos?</h2></header>
+    <section class="slide" data-title="Tablas y documentos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">COMPARACIÓN DE MODELOS</div><h2>Tablas y documentos</h2><p class="slide-subtitle">La elección depende de las relaciones, consultas y reglas necesarias.</p></header>
       <div class="slide-body"><div class="table-section"><p class="mobile-hint">Desliza o enfoca la tabla y usa las flechas para comparar ambas opciones →</p><div class="table-wrap" tabindex="0" role="region" aria-label="Comparación entre tablas relacionadas y documentos"><table class="choice"><thead><tr><th>Pregunta</th><th>Tablas relacionadas</th><th>Documentos</th></tr></thead><tbody><tr><td>Modelo</td><td>Clientes C-01 y Pedidos A-17/A-18 vinculados por ID.</td><td>Productos P-01 y P-02 con detalles distintos por documento.</td></tr><tr><td>Consultas</td><td>Unir datos relacionados, como A-17 y Ana, con SQL.</td><td>Leer un producto completo por ID; otras consultas dependen del motor.</td></tr><tr><td>Cambios</td><td>Definir columnas o usar otras estructuras para atributos nuevos.</td><td>Añadir un campo a algunos documentos; validar datos igualmente.</td></tr><tr><td>Integridad</td><td>Restricciones configurables para vínculos como cliente_id.</td><td>Reglas y transacciones varían según el motor y la configuración.</td></tr></tbody></table></div></div><div class="callout">La escala y el rendimiento dependen del motor, índices, consultas y arquitectura; <strong>ambos enfoques pueden resolver muchas de estas tareas</strong>.</div></div>
     </section>
 
-    <section class="slide" data-title="Cómo decidir" hidden>
-      <header class="slide-header"><div class="eyebrow">Decisión práctica</div><h2>¿Qué consultas y reglas necesita la tienda?</h2></header>
+    <section class="slide" data-title="Las necesidades de la tienda" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">CRITERIOS DE ELECCIÓN</div><h2>Las necesidades de la tienda</h2><p class="slide-subtitle">Las consultas y reglas del negocio orientan la elección del modelo.</p></header>
       <div class="slide-body"><div class="route"><div class="panel"><div class="label">01 · Datos</div><p>¿Qué se guarda? A-17, C-01 y productos P-01/P-02.</p></div><div class="panel"><div class="label">02 · Consultas y reglas</div><p>¿Se consulta A-17 con Ana? ¿Debe impedirse cliente_id inexistente? ¿Cambian los detalles del catálogo?</p></div><div class="panel"><div class="label">03 · Prueba</div><p>Elige un motor y verifica consultas, índices, validación y crecimiento con datos de ejemplo.</p></div></div><div class="callout good">No hace falta mezclar tecnologías por obligación: una sola solución bien diseñada puede cubrir pedidos y catálogo. Mezclar motores añade operación y sincronización.</div></div>
     </section>
 
-    <section class="slide" data-title="Resumen visual" hidden>
-      <header class="slide-header"><div class="eyebrow">Volvemos a la compra</div><h2>¿Qué modelo conviene para esta tienda?</h2></header>
+    <section class="slide" data-title="Los modelos en el caso de la tienda" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">SÍNTESIS DE BASES DE DATOS</div><h2>Los modelos en el caso de la tienda</h2><p class="slide-subtitle">La compra inicial permite relacionar persistencia, organización y consultas.</p></header>
       <div class="slide-body"><div class="flow"><div class="panel white"><div class="label">Compra</div><p><strong>A-17</strong><br>Ana · 3 cuadernos × S/ 12<br><strong>Total S/ 36</strong></p></div><div class="connector">guardar<b aria-hidden="true">→</b></div><div class="panel tint"><div class="label">Pedidos y clientes</div><p><strong>Clientes C-01</strong> · Ana<br><strong>Pedidos A-17</strong> · cliente_id C-01</p></div><div class="connector">otra necesidad:<br>describir productos<b aria-hidden="true">→</b></div><div class="panel white"><div class="label">Catálogo</div><p><strong>P-01</strong> · cuaderno · 80 páginas<br><strong>P-02</strong> · mochila · 20 L</p></div></div><div class="callout">A-17 contiene cuadernos y A-18 una mochila en el ejemplo; <strong>no modelamos una clave de producto en Pedidos</strong>. Un gestor conserva y consulta datos; elige el modelo según las consultas y reglas necesarias.</div></div>
     </section>
 
-    <section class="slide" data-title="Practica con la tienda" hidden>
-      <header class="slide-header"><div class="eyebrow">Ahora te toca</div><h2>Diseña las tablas Clientes y Pedidos</h2></header>
+    <section class="slide" data-title="El diseño de Clientes y Pedidos" hidden>
+      <header class="slide-header academic-header"><div class="eyebrow">PRÁCTICA DE MODELADO</div><h2>El diseño de Clientes y Pedidos</h2><p class="slide-subtitle">Las tablas y sus relaciones deben representar los datos de la tienda.</p></header>
       <div class="slide-body"><div class="exercise"><div class="panel tint"><div class="label">Objetivo y punto de partida</div><p>Después de reiniciar el programa, recuperar el pedido <strong>A-17</strong> con el nombre de su cliente.</p><p class="small">Ana = C-01 · ana@nueva.pe.<br>A-17: 3 cuadernos × S/ 12 = S/ 36.<br>A-18: 1 mochila × S/ 45 = S/ 45.</p></div><div class="panel"><div class="label">Tu entrega</div><p>Dibuja <strong>Clientes</strong> y <strong>Pedidos</strong>: filas, columnas, claves y vínculo. Escribe qué campos consultarías para mostrar <strong>“A-17 · Ana · S/ 36”</strong>.</p></div><div class="panel"><div class="label">Restricciones</div><p>Usa C-01 en ambos pedidos, sin duplicar el correo de Ana. Explica qué regla impediría un pedido con cliente_id C-99.</p></div><div class="panel"><div class="label">Desafío opcional</div><p>Representa el catálogo P-01 (cuaderno, S/ 12, 80 páginas) y P-02 (mochila, S/ 45, 20 L); justifica tabla o documentos.</p></div></div></div>
     </section>
   </main>

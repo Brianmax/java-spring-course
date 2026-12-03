@@ -1,0 +1,101 @@
+{
+  "info": {
+    "_postman_id": "8b23a655-13e8-4e25-9f4d-8a810c8cd891",
+    "name": "Spring Security JWT - completed API",
+    "description": "Executable checks for login, token validation, and read-only protected products. Requires baseUrl, username, password, and jwtSecretB64 environment values.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key":"baseUrl","value":"http://127.0.0.1:8080"},
+    {"key":"username","value":""},
+    {"key":"password","value":""},
+    {"key":"jwtSecretB64","value":""},
+    {"key":"token","value":""},
+    {"key":"expiredToken","value":""},
+    {"key":"tamperedToken","value":""}
+  ],
+  "item": [
+    {
+      "name":"Login succeeds and captures access token",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":[
+        "pm.test('200 and bearer token response', function () { pm.response.to.have.status(200); const b=pm.response.json(); pm.expect(b.tokenType).to.eql('Bearer'); pm.expect(b.expiresIn).to.eql(900); pm.expect(b.accessToken).to.be.a('string').and.match(/^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/); pm.collectionVariables.set('token', b.accessToken); });",
+        "pm.test('JWT contains the expected subject and bounded expiry', function () { const p=JSON.parse(atob(pm.collectionVariables.get('token').split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); pm.expect(p.sub).to.eql(pm.environment.get('username')); pm.expect(p.iss).to.eql('spring-security-jwt-course'); pm.expect(p.exp-p.iat).to.eql(900); });"
+      ]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"username\":\"{{username}}\",\"password\":\"{{password}}\"}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/auth/login"},
+      "response":[]
+    },
+    {
+      "name":"Wrong password is generic unauthorized",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('401 generic error without token', function () { pm.response.to.have.status(401); const b=pm.response.json(); pm.expect(b.error).to.eql('invalid_credentials'); pm.expect(b).not.to.have.property('accessToken'); });"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"username\":\"{{username}}\",\"password\":\"definitely-wrong-password\"}"},"url":"{{baseUrl}}/api/auth/login"},"response":[]
+    },
+    {
+      "name":"Unknown username has same generic error",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('unknown user is indistinguishable 401', function () { pm.response.to.have.status(401); pm.expect(pm.response.json()).to.eql({error:'invalid_credentials'}); });"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"username\":\"unknown-user-987\",\"password\":\"anything\"}"},"url":"{{baseUrl}}/api/auth/login"},"response":[]
+    },
+    {
+      "name":"Missing login field is bad request",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('missing field returns stable 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json()).to.eql({error:'invalid_request'}); });"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"username\":\"{{username}}\"}"},"url":"{{baseUrl}}/api/auth/login"},"response":[]
+    },
+    {
+      "name":"Malformed login JSON is bad request",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('malformed JSON returns stable 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json()).to.eql({error:'invalid_request'}); });"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"username\":"},"url":"{{baseUrl}}/api/auth/login"},"response":[]
+    },
+    {
+      "name":"Blank login fields are bad request",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('blank fields return stable 400', function () { pm.response.to.have.status(400); pm.expect(pm.response.json()).to.eql({error:'invalid_request'}); });"]}}],
+      "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"username\":\" \",\"password\":\" \"}"},"url":"{{baseUrl}}/api/auth/login"},"response":[]
+    },
+    {
+      "name":"Products list requires token and returns stable records",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('200 returns the deterministic product list', function () { pm.response.to.have.status(200); const p=pm.response.json(); pm.expect(p).to.have.length(3); pm.expect(p.map(x=>x.id)).to.eql([1,2,3]); pm.expect(p[0].name).to.eql('Café'); pm.expect(p[0].price).to.eql(12.5); });"]}}],
+      "request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/products"},"response":[]
+    },
+    {
+      "name":"Existing product lookup",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('known product has expected fields', function () { pm.response.to.have.status(200); const p=pm.response.json(); pm.expect(p).to.include({id:2,name:'Té',price:8.75}); });"]}}],
+      "request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/products/2"},"response":[]
+    },
+    {
+      "name":"Unknown product is not found",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('authenticated unknown product returns 404', function () { pm.response.to.have.status(404); pm.expect(pm.response.text()).not.to.include('Chocolate'); });"]}}],
+      "request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/products/987654"},"response":[]
+    },
+    {
+      "name":"Missing token is denied",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('missing token yields no product data', function () { pm.response.to.have.status(401); pm.expect(pm.response.text()).not.to.include('Café'); });"]}}],
+      "request":{"method":"GET","url":"{{baseUrl}}/api/products"},"response":[]
+    },
+    {
+      "name":"HTTP Basic is disabled",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('Basic credentials cannot access products', function () { pm.response.to.have.status(401); pm.expect(pm.response.text()).not.to.include('Café'); });"]}}],
+      "request":{"method":"GET","auth":{"type":"basic","basic":[{"key":"username","value":"{{username}}","type":"string"},{"key":"password","value":"{{password}}","type":"string"}]},"url":"{{baseUrl}}/api/products"},"response":[]
+    },
+    {
+      "name":"Cookie session cannot access products",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('cookie alone cannot access products', function () { pm.response.to.have.status(401); pm.expect(pm.response.text()).not.to.include('Café'); });"]}}],
+      "request":{"method":"GET","header":[{"key":"Cookie","value":"JSESSIONID=fake-session"}],"url":"{{baseUrl}}/api/products"},"response":[]
+    },
+    {
+      "name":"Malformed token is denied",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('malformed token yields 401', function () { pm.response.to.have.status(401); pm.expect(pm.response.text()).not.to.include('Café'); });"]}}],
+      "request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer not-a-jwt"}],"url":"{{baseUrl}}/api/products"},"response":[]
+    },
+    {
+      "name":"Tampered token is denied",
+      "event":[{"listen":"prerequest","script":{"type":"text/javascript","exec":["const token=pm.collectionVariables.get('token'); const parts=token.split('.'); const signature=parts[2]; const replacement=signature[0]==='A'?'B':'A'; parts[2]=replacement+signature.slice(1); pm.collectionVariables.set('tamperedToken',parts.join('.'));"]}},{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('modified signature yields 401', function () { pm.response.to.have.status(401); pm.expect(pm.response.text()).not.to.include('Café'); });"]}}],
+      "request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{tamperedToken}}"}],"url":"{{baseUrl}}/api/products"},"response":[]
+    },
+    {
+      "name":"Expired token is denied",
+      "event":[{"listen":"prerequest","script":{"type":"text/javascript","exec":[
+        "const secret=pm.environment.get('jwtSecretB64'); if(!secret) throw new Error('jwtSecretB64 environment value is required');",
+        "const key=CryptoJS.enc.Base64.parse(secret); const b64=o=>CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(JSON.stringify(o))).replace(/=+$/,'').replace(/\\+/g,'-').replace(/\\//g,'_'); const h=b64({alg:'HS256',typ:'JWT'}); const now=Math.floor(Date.now()/1000); const p=b64({iss:'spring-security-jwt-course',sub:pm.environment.get('username'),iat:now-1200,exp:now-600}); const input=h+'.'+p; const sig=CryptoJS.enc.Base64.stringify(CryptoJS.HmacSHA256(input,key)).replace(/=+$/,'').replace(/\\+/g,'-').replace(/\\//g,'_'); pm.collectionVariables.set('expiredToken',input+'.'+sig);"
+      ]}},{"listen":"test","script":{"type":"text/javascript","exec":["pm.test('expired signed token yields 401', function () { pm.response.to.have.status(401); pm.expect(pm.response.text()).not.to.include('Café'); });"]}}],
+      "request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{expiredToken}}"}],"url":"{{baseUrl}}/api/products"},"response":[]
+    }
+  ]
+}

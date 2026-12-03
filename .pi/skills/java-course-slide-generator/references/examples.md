@@ -6,9 +6,10 @@ These examples specify teaching intent without forcing every topic into the same
 
 - **Place:** methods section, after multiplication with variables, before parameters.
 - **Objective:** connect a method call with the result it returns.
+- **Academic header:** subject “MÉTODOS EN JAVA”; title “El valor devuelto por un método”; subtitle “Una llamada calcula el total y entrega el resultado.”
 - **Visible message:** “Ana quiere 3 cuadernos de S/ 12 cada uno. Una acción con nombre puede calcular el total: S/ 36.”
 - **Continuity:** previous slide already defined a pedido as a record of what someone wants to buy. Reuse Ana, 3, 12, and 36.
-- **Composition:** title above; code left and a concrete call → calculation → returned value diagram right. Natural-height panels; no second outer card.
+- **Composition:** complete three-level academic header above; code left and a concrete call → calculation → returned value diagram right. Natural-height panels; no second outer card.
 - **Code scope:** label this as a class fragment, not a complete runnable program:
 
 ```java

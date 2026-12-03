@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spring Security y JWT — Curso de Java</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--secondary-bg:#182330;--surface:#202c3c;--surface-2:#29384a;--table-head:#2d3b50;--text:#e6edf3;--muted:#a8b3c5;--accent:#70d9e8;--flow:#70d9e8;--highlight:#b9a0ff;--success:#a6e3a1;--warning:#ffc78a;--danger:#ff8585;--line:#39495d;--ink-panel:#21222c;--font-sans:Arial,Helvetica,system-ui,sans-serif;--font-mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;background:var(--bg);color:var(--text);font-family:var(--font-sans)} .chrome,.deck-controls{padding:8px clamp(16px,3vw,40px);display:flex;gap:12px;flex-wrap:wrap;align-items:center}.chrome{border-bottom:1px solid var(--line);background:#0c131a;color:var(--muted);font-size:.9rem}.chrome a{color:var(--accent)}.deck{min-height:0;overflow:auto}.slide{min-height:100%;padding:clamp(24px,4vh,46px) clamp(24px,6vw,84px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,28px);animation:enter .28s ease-out}.slide[hidden]{display:none}.head,.body{width:min(100%,1280px);margin-inline:auto}.eyebrow,.label{color:var(--highlight);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.eyebrow{margin-bottom:10px}.slide h1,.slide h2{font-size:clamp(2rem,4vw,3.25rem);line-height:1.08;letter-spacing:-.03em;margin:0;max-width:1100px}.slide h1{font-size:clamp(2.7rem,5.5vw,4.5rem)}.body{display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.7vh,26px);font-size:clamp(1.06rem,1.55vw,1.3rem);line-height:1.48}.lead{font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.45;margin:0}.small{font-size:.95rem;color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,50px);align-items:center}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stack{display:grid;gap:16px}.panel,.node{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:clamp(18px,2vw,28px)}.panel.tint,.node.primary{background:var(--secondary-bg);border-color:#476174}.panel p{margin:.6em 0 0}.label{color:var(--accent);margin-bottom:10px}.flow{display:flex;align-items:stretch;justify-content:center;gap:14px}.node{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}.arrow{align-self:center;color:var(--flow);font-size:1.8rem}.callout{border-left:4px solid var(--flow);background:var(--secondary-bg);padding:14px 18px;border-radius:0 10px 10px 0}.warn{border-color:var(--warning)}.good{border-color:var(--success)}pre{margin:0;padding:20px;overflow:auto;background:var(--ink-panel);border:1px solid var(--line);border-radius:14px;color:#f6f6f6;font:clamp(.86rem,1.15vw,1.08rem)/1.5 var(--font-mono);white-space:pre}.code-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}.tok-keyword{color:#ff79c6}.tok-type{color:#8be9fd}.tok-string{color:#a6e3a1}.tok-number{color:#bd93f9}.tok-comment{color:var(--muted)}.status{color:var(--success);font-weight:700}.path{font:clamp(1rem,1.7vw,1.4rem) var(--font-mono);overflow-wrap:anywhere}.deck-controls{border-top:1px solid var(--line);background:var(--secondary-bg)}button{min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--flow);outline-offset:3px}#slide-count{font-variant-numeric:tabular-nums}progress{width:100%;height:6px;accent-color:var(--flow)}#notes-panel{margin:0 24px;padding:12px;background:var(--surface-2)}dialog{max-width:min(90vw,620px);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:24px}dialog::backdrop{background:#0009}@keyframes enter{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}svg{width:100%;height:auto;max-height:225px}.svgbox{fill:#202c3c;stroke:#476174;stroke-width:2}.svgline{stroke:#70d9e8;stroke-width:3;fill:none;marker-end:url(#arrow)}.svgtext{fill:#e6edf3;font:16px Arial,sans-serif}.svgsmall{fill:#a8b3c5;font:13px Arial,sans-serif}
+@media(max-width:740px){body{height:auto;min-height:100dvh;grid-template-rows:auto minmax(0,1fr) auto auto auto}.deck{overflow:visible}.slide{min-height:calc(100dvh - 155px);justify-content:flex-start;padding:26px 20px}.split,.three{grid-template-columns:1fr}.flow{flex-direction:column}.arrow{transform:rotate(90deg)}.slide h1{font-size:2.7rem}.slide h2{font-size:2rem}.deck-controls{position:sticky;bottom:0;z-index:2}.body{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Keep the title anchored; center only the teaching content below it. */
+.slide{justify-content:flex-start}
+.academic-header{width:min(100%,1280px);flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:8px;text-align:left;min-width:0}
+.academic-header .eyebrow{margin:0;line-height:1.3}
+.slide .academic-header h1,.slide .academic-header h2{max-width:100%;font-size:clamp(2rem,3vw,3rem);font-weight:800;line-height:1.12;overflow-wrap:anywhere}
+.academic-header .slide-subtitle{max-width:80ch;margin:0;color:var(--muted);font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.4}
+.body{margin-block:auto}
+.body p{margin-block:0}
+.body > .callout{grid-column:1/-1}
+.split{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.split > *,.three > *{min-width:0}
+.body pre{max-width:100%;font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.body li+li{margin-top:14px}
+.body ol{margin-block:0;padding-left:1.4em}
+.node{overflow-wrap:anywhere}
+.arrow{position:relative;flex:0 0 34px;width:34px;height:20px;font-size:0}
+.arrow::before{content:"";position:absolute;left:0;right:3px;top:9px;border-top:2px solid var(--flow)}
+.arrow::after{content:"";position:absolute;right:0;top:4px;border-left:10px solid var(--flow);border-block:6px solid transparent}
+.dot{align-self:center;color:var(--highlight);font:2rem var(--font-mono)}
+.code-label{display:block}
+.node pre{font-size:1rem}
+.flow-caption{font-size:1rem;color:var(--muted);margin-bottom:8px}
+.flow-step{display:grid;gap:10px;flex:1;min-width:0}
+.flow-step .node{min-height:84px}
+.tag{font-size:.9rem;color:var(--highlight);font-weight:700}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.branch-route{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
+.branch-route .node{width:100%;text-align:center}
+.branch-line{height:30px;width:2px;background:var(--flow);position:relative}
+.branch-line::after{content:"";position:absolute;bottom:-2px;left:-5px;border-top:9px solid var(--flow);border-inline:6px solid transparent}
+.process-row{display:flex;align-items:center;gap:16px}
+.process-row .node{min-height:88px}
+.process-row .node b{font-size:1.08em}
+.process-row small{font-size:.92rem;color:var(--muted)}
+.process-join{height:24px;width:2px;margin-left:50%;background:var(--flow);position:relative}
+.process-join::after{content:"";position:absolute;bottom:-2px;left:-5px;border-top:9px solid var(--flow);border-inline:6px solid transparent}
+.process-box{display:grid;gap:10px}
+.body code{font-family:var(--font-mono);font-size:.91em;overflow-wrap:anywhere}
+#slide-count{flex:1;min-width:130px;font-size:.9rem}
+#runtime-status{font-size:.85rem;color:var(--warning)}
+#runtime-status:empty{display:none}
+#notes-panel{max-height:23vh;overflow:auto}
+#notes-text{line-height:1.5}
+dialog{max-height:85vh;overflow:auto}
+@media(max-width:740px){
+  .split,.three{grid-template-columns:1fr}
+  .body{margin-block:0}
+  .body pre{font-size:.95rem}
+  .flow,.process-row{flex-direction:column;align-items:stretch}
+  .arrow{transform:none;align-self:center;flex:0 0 30px;width:20px;height:30px}
+  .arrow::before{left:9px;right:auto;top:0;height:24px;border-top:0;border-left:2px solid var(--flow)}
+  .arrow::after{right:auto;left:4px;top:auto;bottom:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid var(--flow);border-bottom:0}
+  .branch{gap:14px}
+  .branch .node{padding:16px 10px}
+  .process-row .node{width:100%}
+  #slide-count{order:4;flex-basis:100%;font-size:.8rem}
+  .deck-controls{gap:8px;padding:8px 12px}
+  button{font-size:.8rem;padding:8px 10px}
+}
+</style></head><body>
+<header class="chrome"><a href="../">Curso de Java</a><span>Spring Security · API de productos · Java 21</span></header>
+<main class="deck" id="deck" tabindex="-1" aria-label="Presentación: Spring Security y JWT" aria-live="polite">
+<section class="slide" data-title="El acceso de student a los productos"><header class="head academic-header"><div class="eyebrow">CONSULTA DEL CATÁLOGO</div><h1>El acceso de student a los productos</h1><p class="slide-subtitle">La cuenta student necesita consultar productos y precios.</p></header><div class="body split"><p class="lead">El catálogo muestra los productos disponibles y sus precios. Una persona que usa la cuenta <b>student</b> quiere verlos.</p><div class="panel tint"><div class="label">Productos y precios</div><p>Café <b>12.50</b></p><p>Té <b>8.75</b></p><p>Chocolate <b>15.00</b></p></div></div></section>
+<section class="slide" data-title="La consulta del producto 1"><header class="head academic-header"><div class="eyebrow">API DE PRODUCTOS</div><h2>La consulta del producto 1</h2><p class="slide-subtitle">La respuesta incluye el identificador, el nombre y el precio del producto.</p></header><div class="body"><p>Continuamos el curso, pero pasamos de la API de pedidos a una API separada de productos.</p><div class="flow"><div class="node"><b>GET /api/products/1</b><br>Solicitud</div><div class="arrow">→</div><div class="node primary"><b>200 OK</b><pre>{"id":1,"name":"Café","price":12.50}</pre></div></div><p class="small">Los campos salen de Product: id, name y price.</p></div></section>
+<section class="slide" data-title="La identificación previa a la consulta"><header class="head academic-header"><div class="eyebrow">REGLAS DE ACCESO</div><h2>La identificación previa a la consulta</h2><p class="slide-subtitle">El nuevo requisito limita el catálogo a usuarios identificados.</p></header><div class="body split"><div class="panel"><div class="label">Antes · regla pública</div><p>GET anónimo → <b class="status">200</b></p></div><div class="panel tint"><div class="label">Ahora · regla requerida</div><p>GET anónimo → <b>401</b></p></div><p class="callout">La API anterior cumplía su requisito público. No estaba rota: cambió lo que necesitamos.</p></div></section>
+<section class="slide" data-title="Spring Security"><header class="head academic-header"><div class="eyebrow">SEGURIDAD EN APLICACIONES SPRING</div><h2>Spring Security</h2><p class="slide-subtitle">Un framework para comprobar identidades y controlar el acceso.</p></header><div class="body"><p class="lead">Spring Security es un framework del ecosistema Spring: un conjunto de componentes reutilizables para proteger aplicaciones Java.</p><div class="split"><div class="panel"><div class="label">Comprobar identidad</div><p>Verifica credenciales concretas, como nombre y contraseña; no confía solo porque alguien envíe un nombre de usuario.</p></div><div class="panel tint"><div class="label">Aplicar reglas de acceso</div><p>Decide si la solicitud puede acceder al recurso pedido según las reglas configuradas por la aplicación.</p></div></div><p>En este catálogo, la aplicación configura la lectura de productos para exigir identidad verificada: sin ella, <b>401</b>; con ella, si el producto 1 existe, <b>200 · Café</b>.</p><p class="small">Java es el lenguaje, Spring Boot prepara la aplicación y Spring Security aporta componentes de seguridad. Instalarlo no configura por sí solo las reglas del catálogo.</p></div></section>
+<section class="slide" data-title="La cadena de filtros de Spring Security"><header class="head academic-header"><div class="eyebrow">ARQUITECTURA DE SEGURIDAD</div><h2>La cadena de filtros de Spring Security</h2><p class="slide-subtitle">Un mecanismo de validación previo al controlador.</p></header><div class="body"><p class="lead">Un filtro es un componente que examina una solicitud web entrante y puede detenerla antes del controlador. En este ejemplo configurado, la cadena aplica comprobaciones de identidad y acceso.</p><div class="flow"><div class="node">Solicitud</div><div class="arrow">→</div><div class="node primary">Cadena de filtros<br><small>Spring Security</small></div><div class="arrow">→</div><div class="node">Controlador</div></div><p>El controlador recibe la solicitud solo si las reglas permiten continuar.</p></div></section>
+<section class="slide" data-title="La autenticación y la autorización"><header class="head academic-header"><div class="eyebrow">IDENTIDAD Y PERMISOS</div><h2>La autenticación y la autorización</h2><p class="slide-subtitle">La identidad de un usuario y su acceso son decisiones distintas.</p></header><div class="body split"><div class="panel"><div class="label">Autenticación</div><p>¿Quién eres? La respuesta aquí: <b>student</b>.</p></div><div class="panel tint"><div class="label">Autorización</div><p>¿Qué puedes hacer? Regla: estar autenticado para leer productos.</p></div><p class="callout">No hay roles ni propiedad de productos: cualquier usuario autenticado puede leer el mismo catálogo.</p></div></section>
+<section class="slide" data-title="Objetivos y alcance de la lección"><header class="head academic-header"><div class="eyebrow">SEGURIDAD CON JWT</div><h2>Objetivos y alcance de la lección</h2><p class="slide-subtitle">Al terminar, podrás seguir el recorrido de un JWT.</p></header><div class="body split"><div><b>Necesitas conocer</b><p>HTTP, JSON, controladores y JPA.</p><b>Aprenderás</b><p>Verificar login, entender JWT y el filtro por solicitud, leer una ruta protegida.</p></div><div class="panel"><div class="label">Fuera de alcance</div><p>Roles, renovación, revocación, registro y propiedad de recursos.</p></div></div></section>
+<section class="slide" data-title="El login y la solicitud protegida"><header class="head academic-header"><div class="eyebrow">INTERCAMBIOS CON EL SERVIDOR</div><h2>El login y la solicitud protegida</h2><p class="slide-subtitle">El cliente obtiene una credencial y después la presenta en sus consultas.</p></header><div class="body"><svg viewBox="0 0 900 220" role="img" aria-labelledby="s7t s7d"><title id="s7t">Login y solicitud protegida</title><desc id="s7d">Credenciales al login devuelven una prueba firmada; luego se envía esa prueba con cada petición protegida.</desc><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#70d9e8"/></marker></defs><rect class="svgbox" x="20" y="35" width="220" height="60" rx="12"/><text class="svgtext" x="38" y="70">Credenciales → /login</text><path class="svgline" d="M245 65 H420"/><text class="svgsmall" x="280" y="52">una vez</text><rect class="svgbox" x="430" y="35" width="220" height="60" rx="12"/><text class="svgtext" x="450" y="70">JWT firmado</text><path class="svgline" d="M650 65 H830"/><text class="svgsmall" x="686" y="52">cada petición</text><rect class="svgbox" x="430" y="130" width="350" height="55" rx="12"/><text class="svgtext" x="450" y="164">GET productos + credencial</text></svg><p>El token es una credencial firmada, no permiso universal para todas las rutas.</p></div></section>
+<section class="slide" data-title="Las credenciales del login"><header class="head academic-header"><div class="eyebrow">INICIO DE SESIÓN</div><h2>Las credenciales del login</h2><p class="slide-subtitle">El login recibe nombre y contraseña.</p></header><div class="body split"><pre>POST /api/auth/login
+{"username":"student",
+ "password":"&lt;contraseña local&gt;"}</pre><div><p>El texto entre &lt; &gt; es marcador, no una contraseña utilizable.</p><p><b>400</b>: datos faltantes o inválidos. Una solicitud bien formada continúa a la verificación.</p><p class="callout warn">Fuera de localhost, usa HTTPS para proteger el tránsito de credenciales.</p></div></div></section>
+<section class="slide" data-title="La verificación con BCrypt"><header class="head academic-header"><div class="eyebrow">PROTECCIÓN DE CONTRASEÑAS</div><h2>La verificación con BCrypt</h2><p class="slide-subtitle">BCrypt permite comparar sin recuperar la contraseña.</p></header><div class="body split"><div class="flow"><div class="node">Contraseña inicial</div><div class="arrow">→</div><div class="node primary">BCrypt<br>hash con sal</div></div><div><p>BCrypt calcula un hash unidireccional y adaptativo. Al login compara la contraseña presentada con el hash guardado.</p><p>No se descifra ni se compara con otro hash recién calculado. BCrypt no se ejecuta en cada consulta JWT.</p></div></div></section>
+<section class="slide" data-title="La adaptación del usuario almacenado"><header class="head academic-header"><div class="eyebrow">PERSISTENCIA DE USUARIOS</div><h2>La adaptación del usuario almacenado</h2><p class="slide-subtitle">El servicio adapta el usuario guardado.</p></header><div class="body split"><pre>return username -&gt; users.findById(username)
+  .map(user -&gt; User.withUsername(user.getUsername())
+    .password(user.getPasswordHash())
+    .authorities(Collections.emptyList()).build())
+  .orElseThrow(() -&gt; new UsernameNotFoundException(...));</pre><div><p><b>AppUser</b> guarda username y passwordHash en PostgreSQL.</p><p><b>UserDetailsService</b> es el adaptador que busca una cuenta por nombre y la presenta a Spring Security.</p><p>Autoridades vacías: no hay roles en este ejemplo.</p></div></div></section>
+<section class="slide" data-title="El proveedor y el verificador"><header class="head academic-header"><div class="eyebrow">AUTENTICACIÓN EN SPRING</div><h2>El proveedor y el verificador</h2><p class="slide-subtitle">El proveedor combina usuario y verificador.</p></header><div class="body split"><pre>@Bean PasswordEncoder passwordEncoder() {
+  return new BCryptPasswordEncoder();
+}
+
+@Bean DaoAuthenticationProvider provider(
+    UserDetailsService users, PasswordEncoder encoder) {
+  var provider = new DaoAuthenticationProvider(users);
+  provider.setPasswordEncoder(encoder);
+  return provider;
+}</pre><div><p><b>AuthenticationManager</b> coordina la autenticación; el proveedor carga usuario y compara contraseña.</p><p><code>@Bean</code> es una anotación de Spring que registra un componente; no es palabra clave de Java.</p></div></div></section>
+<section class="slide" data-title="La aceptación y el rechazo de credenciales"><header class="head academic-header"><div class="eyebrow">RESULTADOS DEL LOGIN</div><h2>La aceptación y el rechazo de credenciales</h2><p class="slide-subtitle">Un login válido emite un token; los fallos reciben un mensaje genérico.</p></header><div class="body"><div class="flow"><div class="node">AuthController</div><div class="arrow">→</div><div class="node primary">Manager → proveedor → PostgreSQL + BCrypt</div></div><div class="split"><div class="panel tint"><b>Válidas</b><p>Identidad autenticada → se emite JWT.</p></div><div class="panel"><b>Inválidas</b><p>Nombre desconocido o contraseña incorrecta → mismo 401 genérico.</p></div></div><p class="small">El manejador JSON del login y la respuesta de fallo del filtro son recorridos distintos.</p></div></section>
+<section class="slide" data-title="La identidad del resultado autenticado"><header class="head academic-header"><div class="eyebrow">CONTROLADOR DE AUTENTICACIÓN</div><h2>La identidad del resultado autenticado</h2><p class="slide-subtitle">El nombre confiable viene del resultado autenticado.</p></header><div class="body split"><pre>var authentication = authenticationManager.authenticate(
+  new UsernamePasswordAuthenticationToken(
+    request.username(), request.password()));
+String username = authentication.getName();</pre><div><p>El controlador no toma como identidad confiable el nombre solo porque llegó en JSON.</p><p>Primero pide verificar las credenciales; después usa el nombre de la autenticación devuelta.</p></div></div></section>
+<section class="slide" data-title="El token firmado"><header class="head academic-header"><div class="eyebrow">CREDENCIALES ENTRE SOLICITUDES</div><h2>El token firmado</h2><p class="slide-subtitle">Una prueba firmada evita volver a enviar la contraseña.</p></header><div class="body split"><p class="lead">Tras el login, el cliente presenta una credencial breve. El servidor acepta sus datos solo si la firma se verifica.</p><div class="panel tint"><div class="label">JWT</div><p>JSON Web Token: credencial legible y firmada; no cifrada.</p><p>Quien posee un bearer puede usarlo hasta que deje de ser válido.</p></div></div></section>
+<section class="slide" data-title="La cabecera, los datos y la firma"><header class="head academic-header"><div class="eyebrow">ESTRUCTURA DE JWT</div><h2>La cabecera, los datos y la firma</h2><p class="slide-subtitle">El token separa cabecera, datos y firma.</p></header><div class="body"><div class="flow"><div class="node">header</div><div class="arrow">.</div><div class="node primary">payload</div><div class="arrow">.</div><div class="node">signature</div></div><div class="split"><pre>Header: {"alg":"HS256"}
+Payload:
+ {"iss":"spring-security-jwt-course",
+  "sub":"student",
+  "iat":"instante de emisión",
+  "exp":"15 min después"}</pre><p class="callout warn">Esquema ilustrativo, no el token codificado literal. Nunca incluir contraseña ni secreto en claims: el payload se puede leer.</p></div></div></section>
+<section class="slide" data-title="El emisor, el sujeto y el vencimiento"><header class="head academic-header"><div class="eyebrow">EMISIÓN DE JWT</div><h2>El emisor, el sujeto y el vencimiento</h2><p class="slide-subtitle">El controlador fija emisor, sujeto y vencimiento.</p></header><div class="body split"><pre>var claims = JwtClaimsSet.builder()
+  .issuer(issuer).subject(authentication.getName())
+  .issuedAt(now).expiresAt(now.plusSeconds(lifetime))
+  .build();
+var header = JwsHeader.with(MacAlgorithm.HS256).build();
+var token = encoder.encode(
+  JwtEncoderParameters.from(header, claims)).getTokenValue();</pre><div><p>La duración predeterminada es 900 segundos (15 minutos).</p><p>El encoder firma. En otra solicitud el decoder verificará.</p><p><code>JwtClaimsSet</code> describe datos; no guarda una sesión.</p></div></div></section>
+<section class="slide" data-title="La entrega de la credencial bearer"><header class="head academic-header"><div class="eyebrow">RESPUESTA DE AUTENTICACIÓN</div><h2>La entrega de la credencial bearer</h2><p class="slide-subtitle">La respuesta entrega una credencial bearer.</p></header><div class="body split"><pre>{
+ "accessToken":"&lt;JWT emitido aquí&gt;",
+ "tokenType":"Bearer",
+ "expiresIn":900
+}</pre><div><p>Es una forma de respuesta; el marcador no es un token válido.</p><p>Credenciales incorrectas no emiten token y devuelven 401 genérico.</p></div></div></section>
+<section class="slide" data-title="El encabezado Authorization"><header class="head academic-header"><div class="eyebrow">SOLICITUDES PROTEGIDAS</div><h2>El encabezado Authorization</h2><p class="slide-subtitle">El cliente presenta el token en cada llamada.</p></header><div class="body split"><pre>GET /api/products/1
+Authorization: Bearer &lt;token&gt;</pre><div><p>Respuesta: <b>200</b> y JSON del Café, id 1, precio 12.50.</p><p>Reutiliza el token mientras sea válido: se envía en cada solicitud.</p><p>No es cookie, Basic ni parámetro de URL.</p></div></div></section>
+<section class="slide" data-title="El filtro bearer integrado"><header class="head academic-header"><div class="eyebrow">VALIDACIÓN POR SOLICITUD</div><h2>El filtro bearer integrado</h2><p class="slide-subtitle">Spring valida el bearer antes de llegar al controlador.</p></header><div class="body"><div class="flow"><div class="node">BearerTokenAuthenticationFilter<br><small>Spring</small></div><div class="arrow">→</div><div class="node">JwtAuthenticationProvider</div><div class="arrow">→</div><div class="node primary">JwtDecoder configurado</div></div><div class="flow"><div class="node">SecurityContext<br>autenticación</div><div class="arrow">→</div><div class="node">Regla de ruta</div><div class="arrow">→</div><div class="node">ProductController</div></div><p class="callout warn">Token inválido → 401 y se detiene antes del controlador. Sin token, el acceso protegido se deniega; una ruta pública no se deniega solo por estar ausente. Vista simplificada: Spring usa más filtros.</p></div></section>
+<section class="slide" data-title="La integración con Resource Server"><header class="head academic-header"><div class="eyebrow">CONFIGURACIÓN DE SEGURIDAD</div><h2>La integración con Resource Server</h2><p class="slide-subtitle">Resource Server conecta el filtro de Spring.</p></header><div class="body split"><pre>.oauth2ResourceServer(oauth -&gt;
+    oauth.jwt(Customizer.withDefaults()))</pre><div><p>El proyecto usa <b>BearerTokenAuthenticationFilter</b> integrado.</p><p>No hay una clase propia <code>JwtAuthenticationFilter extends OncePerRequestFilter</code>.</p><p>La validación ocurre en cada solicitud bearer; aquí no implementamos un filtro personalizado.</p></div></div></section>
+<section class="slide" data-title="Las comprobaciones del decoder"><header class="head academic-header"><div class="eyebrow">VALIDACIÓN DE JWT</div><h2>Las comprobaciones del decoder</h2><p class="slide-subtitle">Decodificar no significa aceptar sin verificar.</p></header><div class="body split"><pre>NimbusJwtDecoder.withSecretKey(key)
+  .macAlgorithm(MacAlgorithm.HS256).build();
+decoder.setJwtValidator(
+  JwtValidators.createDefaultWithIssuer(issuer));</pre><div><p>Verifica firma, algoritmo permitido, emisor y tiempos estándar: exp y nbf, con tolerancia de reloj predeterminada de 60 s.</p><p>El ejemplo emite exp. El validador predeterminado no implica exigir audiencia ni consultar la base de datos.</p></div></div></section>
+<section class="slide" data-title="La identidad de la solicitud"><header class="head academic-header"><div class="eyebrow">CONTEXTO DE SEGURIDAD</div><h2>La identidad de la solicitud</h2><p class="slide-subtitle">Un JWT válido establece autenticación para esta llamada.</p></header><div class="body split"><div class="panel tint"><div class="label">Token verificado</div><p>sub = student</p><p>Autenticación disponible en SecurityContext de esta solicitud.</p></div><div><p><code>.authenticated()</code> comprueba esa autenticación; no vuelve a ejecutar login ni consulta usuario/contraseña por cada producto.</p><p class="callout warn">Borrar el usuario o cambiar su contraseña no revoca automáticamente JWT ya emitidos.</p></div></div></section>
+<section class="slide" data-title="El login público y los productos protegidos"><header class="head academic-header"><div class="eyebrow">AUTORIZACIÓN DE RUTAS</div><h2>El login público y los productos protegidos</h2><p class="slide-subtitle">La configuración deja el login abierto y protege productos.</p></header><div class="body split"><pre>.requestMatchers("/api/auth/login").permitAll()
+.requestMatchers("/api/products/**").authenticated()
+.anyRequest().denyAll()</pre><div><p><code>permitAll</code> no salta la validación si se envía un bearer inválido.</p><p>El despacho ERROR tiene permiso separado para conservar errores como 404; no hace pública la solicitud original.</p></div></div></section>
+<section class="slide" data-title="La autenticación sin HttpSession"><header class="head academic-header"><div class="eyebrow">GESTIÓN DEL ESTADO</div><h2>La autenticación sin HttpSession</h2><p class="slide-subtitle">La autenticación no se recuerda en HttpSession.</p></header><div class="body"><div class="flow"><div class="node">Solicitud con bearer</div><div class="arrow">→</div><div class="node primary">SecurityContext de la solicitud</div><div class="arrow">→</div><div class="node">Respuesta</div></div><p><code>SessionCreationPolicy.STATELESS</code>: no hay sesión de login guardada para la próxima llamada. PostgreSQL sí conserva usuarios y productos.</p></div></section>
+<section class="slide" data-title="El uso explícito de la credencial bearer"><header class="head academic-header"><div class="eyebrow">PROTECCIÓN FRENTE A CSRF</div><h2>El uso explícito de la credencial bearer</h2><p class="slide-subtitle">Este ejemplo desactiva CSRF porque no usa credenciales enviadas automáticamente por el navegador.</p></header><div class="body split"><div><p>El cliente envía manualmente <code>Authorization</code>. Se deshabilitan CSRF, formulario, Basic y logout de sesión.</p><p class="callout warn">No generalices: una aplicación con autenticación automática por cookies puede necesitar protección CSRF.</p></div><div class="panel"><p>CSRF desactivado no reemplaza HTTPS. No se configura CORS en este ejemplo.</p></div></div></section>
+<section class="slide" data-title="La clave secreta compartida"><header class="head academic-header"><div class="eyebrow">CONFIGURACIÓN CRIPTOGRÁFICA</div><h2>La clave secreta compartida</h2><p class="slide-subtitle">La misma clave secreta permite firmar y verificar los tokens.</p></header><div class="body split"><pre>JWT_SECRET_B64 = valor Base64 privado
+JWT_ISSUER = spring-security-jwt-course
+JWT_LIFETIME_SECONDS = 900</pre><div><p>La clave contiene al menos 32 bytes aleatorios. HS256 usa la misma clave para firmar y verificar; el cliente nunca la recibe.</p><p>Rotarla invalida tokens antiguos. No hay revocación automática.</p><p><code>DEMO_PASSWORD</code> solo siembra student cuando falta; cambiarla no cambia el hash existente.</p></div></div></section>
+<section class="slide" data-title="Los códigos de estado HTTP"><header class="head academic-header"><div class="eyebrow">RESULTADOS DE LA API</div><h2>Los códigos de estado HTTP</h2><p class="slide-subtitle">El estado ayuda a localizar qué ocurrió.</p></header><div class="body three"><div class="panel"><b>200</b><p>Login correcto o producto encontrado.</p></div><div class="panel"><b>400</b><p>Login inválido/malformado: JSON de error.</p></div><div class="panel"><b>401</b><p>Credenciales incorrectas o falta/token bearer inválido en ruta protegida.</p></div><div class="panel"><b>404</b><p>Usuario autenticado pide producto inexistente.</p></div><div class="panel"><b>403</b><p>Conceptual: autenticado pero prohibido por reglas más restrictivas; aquí no hay roles.</p></div></div></section>
+<section class="slide" data-title="La distribución de responsabilidades"><header class="head academic-header"><div class="eyebrow">ORGANIZACIÓN DEL PROYECTO</div><h2>La distribución de responsabilidades</h2><p class="slide-subtitle">Cada pieza tiene una tarea concreta.</p></header><div class="body split"><div><p><b>SecurityConfig</b>: reglas, filtro integrado, encoder/decoder.</p><p><b>UserConfiguration, AppUser, repository</b>: carga y persistencia de usuarios.</p><p><b>AuthController, ApiErrorHandler</b>: login y errores JSON.</p></div><div><p><b>Product, ProductController, ProductRepository</b>: catálogo existente, sin cambios.</p><p><b>pom.xml</b>: dependencias Security y OAuth2 Resource Server.</p><p>Las dependencias pertenecen al framework; Java sigue siendo el lenguaje.</p></div></div></section>
+<section class="slide" data-title="El entorno de demostración"><header class="head academic-header"><div class="eyebrow">EJECUCIÓN LOCAL</div><h2>El entorno de demostración</h2><p class="slide-subtitle">La demostración utiliza una copia del baseline y recursos desechables.</p></header><div class="body"><ol><li>Copia <code>projects/spring-security-jwt/baseline/</code>; no edites el original.</li><li>Prepara Java 21 y PostgreSQL dedicado, vacío y desechable.</li><li>Configura DB_URL, DB_USERNAME, DB_PASSWORD, DEMO_PASSWORD y JWT_SECRET_B64 en el entorno; nunca los imprimas ni guardes en Git.</li><li>Desde la copia, ejecuta <code>./mvnw spring-boot:run</code>.</li><li>Postman: login y luego GET de producto con bearer.</li></ol><p class="callout warn">La guía docente contiene la solución completa; este material no implementa el ejercicio.</p></div></section>
+<section class="slide" data-title="Los casos de rechazo"><header class="head academic-header"><div class="eyebrow">PRUEBAS DE ACCESO</div><h2>Los casos de rechazo</h2><p class="slide-subtitle">Las consultas protegidas requieren una credencial aceptable.</p></header><div class="body split"><div class="panel"><b>Productos → 401</b><p>Sin token · malformado · alterado · vencido · solo Basic · solo cookie.</p></div><div class="panel tint"><b>Otros resultados</b><p>JWT válido + ID inexistente → 404.</p><p>JSON de login malformado → 400.</p><p>Login válido → 200.</p></div><p class="callout warn">Prueba solo contra la API docente local, con datos desechables; nunca uses secretos reales ni una base compartida.</p></div></section>
+<section class="slide" data-title="El alcance de la evidencia"><header class="head academic-header"><div class="eyebrow">VERIFICACIÓN DEL PROYECTO</div><h2>El alcance de la evidencia</h2><p class="slide-subtitle">La colección verifica el comportamiento de referencia.</p></header><div class="body split"><div class="panel tint"><div class="label">Evidencia del proyecto</div><p>15 solicitudes · 16 aserciones · cero fallos en la referencia completada.</p><p>La aplicación también fue reconstruida independientemente.</p></div><div><p>Esto respalda los comportamientos probados del proyecto, no demuestra que estas diapositivas o su navegación hayan pasado pruebas de navegador.</p><p class="small">No sustituye revisión de seguridad de producción.</p></div></div></section>
+<section class="slide" data-title="El recorrido del catálogo protegido"><header class="head academic-header"><div class="eyebrow">SÍNTESIS DE SEGURIDAD</div><h2>El recorrido del catálogo protegido</h2><p class="slide-subtitle">Student obtiene Café solo tras autenticar y validar.</p></header><div class="body"><div class="flow"><div class="node">Login verifica<br>usuario + BCrypt</div><div class="arrow">→</div><div class="node primary">JWT firmado</div><div class="arrow">→</div><div class="node">Cada solicitud<br>verifica firma + claims</div><div class="arrow">→</div><div class="node">Regla protege<br>controlador lee Café</div></div><p class="lead">Emitir en login es distinto de validar en cada solicitud. El resultado sigue siendo el producto 1: Café, 12.50.</p></div></section>
+<section class="slide" data-title="Las preguntas de recuperación"><header class="head academic-header"><div class="eyebrow">REPASO DE SEGURIDAD</div><h2>Las preguntas de recuperación</h2><p class="slide-subtitle">El recorrido de autenticación y validación permite comprobar lo aprendido.</p></header><div class="body"><ol><li>¿Qué pieza valida cada bearer?</li><li>¿Qué diferencia hay entre decodificar y verificar?</li><li>¿Por qué cambiar contraseña no revoca un token existente?</li><li>¿Por qué token inválido da 401, pero producto ausente con token válido da 404?</li></ol><p>Intenta responder antes de continuar; no hace falta memorizar nombres de todas las clases.</p></div></section>
+<section class="slide" data-title="La protección de una copia del catálogo"><header class="head academic-header"><div class="eyebrow">PRÁCTICA DE SEGURIDAD</div><h2>La protección de una copia del catálogo</h2><p class="slide-subtitle">Las lecturas de productos deben requerir login y JWT.</p></header><div class="body three"><div class="panel"><div class="label">Objetivo</div><p>Exigir login y JWT para leer productos.</p></div><div class="panel"><div class="label">Inicio</div><p>Copia de <code>baseline/</code>.</p></div><div class="panel"><div class="label">Resultado esperado</div><p>Login 200 → GET bearer 200; GET sin token 401.</p></div><div class="panel"><div class="label">Restricciones</div><p>Resource Server integrado; sin filtro propio, roles, secretos reales ni cambios al baseline congelado.</p></div><div class="panel tint"><div class="label">Reto opcional</div><p>Diagnostica issuer incorrecto y tolerancia de reloj en entorno local desechable.</p></div></div></section>
+</main>
+<aside id="notes-panel" aria-label="Notas del presentador" hidden><b>Notas</b><div id="notes-text"></div></aside>
+<nav class="deck-controls" aria-label="Controles de la presentación">
+  <button type="button" id="previous" aria-label="Diapositiva anterior">← Anterior</button>
+  <span id="slide-count" role="status" aria-live="polite" aria-atomic="true"></span>
+  <button type="button" id="next" aria-label="Diapositiva siguiente">Siguiente →</button>
+  <button type="button" id="fullscreen" aria-pressed="false">Pantalla completa</button>
+  <button type="button" id="notes" aria-controls="notes-panel" aria-pressed="false">Notas (N)</button>
+  <button type="button" id="help" aria-controls="help-dialog">Ayuda</button>
+  <span id="runtime-status" role="status"></span>
+</nav>
+<progress id="progress" value="1" max="35" aria-label="Progreso de la lección"></progress>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <h2 id="help-title">Controles</h2>
+  <p>← / ↑: anterior. → / ↓ / Espacio: siguiente.</p>
+  <p>Home: primera. End: última. F: pantalla completa. N: notas.</p>
+  <p>Escape cierra primero la ayuda o las notas. Los controles mantienen su comportamiento de teclado.</p>
+  <button id="close-help" type="button" autofocus>Cerrar ayuda</button>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  const slides = [...document.querySelectorAll('.slide')];
+  const byId = id => document.getElementById(id);
+  const previous = byId('previous');
+  const next = byId('next');
+  const full = byId('fullscreen');
+  const notes = byId('notes');
+  const help = byId('help-dialog');
+  const status = byId('runtime-status');
+  let index = 0;
+  let notesVisible = false;
+
+  function hashIndex() {
+    const match = /^#slide-([1-9]\d*)$/.exec(location.hash);
+    const value = match ? Number(match[1]) - 1 : 0;
+    return Number.isSafeInteger(value) && value < slides.length ? value : 0;
+  }
+
+  function render(requested) {
+    const prior = slides[index];
+    index = Math.max(0, Math.min(slides.length - 1, requested));
+    if (prior !== slides[index]) {
+      if (prior.contains(document.activeElement)) byId('deck').focus();
+      byId('deck').scrollTop = 0;
+      if (matchMedia('(max-width: 740px)').matches) window.scrollTo(0, 0);
+    }
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== index;
+      slide.classList.toggle('is-active', i === index);
+    });
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    byId('slide-count').textContent = `${index + 1} / ${slides.length} · ${slides[index].dataset.title}`;
+    byId('progress').max = slides.length;
+    byId('progress').value = index + 1;
+    const note = slides[index].querySelector('.speaker-notes');
+    byId('notes-text').textContent = note ? note.textContent : 'Sin notas para esta diapositiva.';
+    byId('notes-panel').hidden = !notesVisible;
+    notes.setAttribute('aria-pressed', String(notesVisible));
+    const hash = `#slide-${index + 1}`;
+    if (location.hash !== hash) {
+      try { history.replaceState(null, '', hash); }
+      catch { /* Some file viewers prohibit History API updates. */ }
+    }
+  }
+
+  function toggleNotes() { notesVisible = !notesVisible; render(index); }
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    } catch {
+      status.textContent = 'El navegador no permitió la pantalla completa.';
+    }
+  }
+  function syncFullscreen() {
+    full.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
+  }
+
+  previous.addEventListener('click', () => render(index - 1));
+  next.addEventListener('click', () => render(index + 1));
+  full.addEventListener('click', toggleFullscreen);
+  notes.addEventListener('click', toggleNotes);
+  byId('help').addEventListener('click', () => help.showModal());
+  byId('close-help').addEventListener('click', () => help.close());
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  window.addEventListener('hashchange', () => render(hashIndex()));
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented) return;
+    if (help.open) {
+      if (event.key === 'Escape') { event.preventDefault(); help.close(); }
+      return;
+    }
+    if (event.key === 'Escape' && notesVisible) {
+      event.preventDefault(); notesVisible = false; render(index); return;
+    }
+    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    if (event.target.closest('a, button, input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="slider"], [data-deck-shortcuts="off"]')) return;
+    const actions = {
+      ArrowLeft: () => render(index - 1), ArrowUp: () => render(index - 1),
+      ArrowRight: () => render(index + 1), ArrowDown: () => render(index + 1),
+      ' ': () => render(index + 1), Home: () => render(0), End: () => render(slides.length - 1),
+      f: toggleFullscreen, n: toggleNotes
+    };
+    const action = actions[event.key.length === 1 ? event.key.toLowerCase() : event.key];
+    if (action) { event.preventDefault(); action(); }
+  });
+  if (!document.documentElement.requestFullscreen || document.fullscreenEnabled === false) {
+    full.disabled = true;
+    full.title = 'Pantalla completa no disponible en este navegador.';
+  }
+  render(hashIndex());
+  syncFullscreen();
+})();
+</script>
+</body></html>

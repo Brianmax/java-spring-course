@@ -94,10 +94,26 @@ try {
   await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   const deck = fileURLToPath(new URL('../assets/deck-starter.html', import.meta.url));
   const source = await readFile(deck, 'utf8');
-  assert.ok(source.includes('data-title="Situación concreta"'));
+  assert.ok(source.includes('data-title="Una compra de Ana"'));
   const loaded = once('Page.loadEventFired');
   await send('Page.navigate', { url: pathToFileURL(deck).href });
   await loaded;
+  const headers = await evaluate(`[...document.querySelectorAll('.slide')].map(slide => {
+    const header = slide.querySelector('header.academic-header');
+    return {
+      label: header?.querySelector('.eyebrow')?.textContent.trim(),
+      title: header?.querySelector('h1,h2')?.textContent.trim(),
+      subtitle: header?.querySelector('.slide-subtitle')?.textContent.trim(),
+      navigation: slide.dataset.title
+    };
+  })`);
+  assert.equal(headers.length, 2);
+  for (const header of headers) {
+    assert.ok(header.label && header.title && header.subtitle, 'all academic header tiers are present');
+    assert.equal(header.label, header.label.toLocaleUpperCase('es'));
+    assert.equal(header.title, header.navigation);
+    assert.notEqual(header.title, header.subtitle);
+  }
   const state = () => evaluate(`({
     count: document.querySelector('#slide-count').textContent,
     previous: document.querySelector('#previous').disabled,
@@ -114,7 +130,8 @@ try {
   }
   function record(name) { checks.push({ check: name, result: 'PASS' }); }
 
-  assert.deepEqual(await state(), { count: '1 / 2 · Situación concreta', previous: true,
+  record('three-level academic headers and matching navigation titles');
+  assert.deepEqual(await state(), { count: '1 / 2 · Una compra de Ana', previous: true,
     next: false, progress: 1, hash: '#slide-1', visible: 1 });
   record('file:// startup while offline, first-slide state');
   await focusDeck();

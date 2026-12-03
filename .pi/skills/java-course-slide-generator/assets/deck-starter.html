@@ -25,8 +25,10 @@
     a { color: var(--flow); }
     .deck { min-height: 0; overflow: auto; }
     .slide { min-height: 100%; padding: clamp(24px, 4vw, 56px); display: flex; flex-direction: column; gap: 24px; animation: enter 300ms ease-out; }
-    .eyebrow { color: var(--highlight); font-size: 0.8rem; letter-spacing: 0.12em; font-weight: bold; }
+    .eyebrow { color: var(--highlight); font-size: 0.8rem; letter-spacing: 0.12em; font-weight: bold; text-transform: uppercase; }
     h1, h2 { font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 8px 0 0; }
+    .academic-header { flex: 0 0 auto; min-width: 0; text-align: left; }
+    .slide-subtitle { margin: 12px 0 0; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.4; }
     .slide-body { margin-block: auto; font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.5; }
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
     .panel { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 24px; }
@@ -56,16 +58,16 @@
   <!-- Replace sample content; preserve IDs referenced by the runtime. No external assets. -->
   <header class="chrome"><a href="../">Curso de Java</a><span>Plantilla · reemplazar por el tema</span></header>
   <main class="deck" id="deck" tabindex="-1" aria-label="Presentación">
-    <section class="slide" data-title="Situación concreta">
-      <header><div class="eyebrow">CURSO DE JAVA</div><h1>Una compra de Ana</h1></header>
+    <section class="slide" data-title="Una compra de Ana">
+      <header class="academic-header"><div class="eyebrow">REGISTRO DE UNA COMPRA</div><h1>Una compra de Ana</h1><p class="slide-subtitle">Tres cuadernos y su precio permiten calcular el total.</p></header>
       <div class="slide-body split">
         <div><p>Un pedido registra lo que una persona quiere comprar.</p><p>Ana quiere 3 cuadernos. Cada uno cuesta S/ 12.</p></div>
         <div class="panel"><p>3 cuadernos × S/ 12</p><p><strong>Total: S/ 36</strong></p></div>
       </div>
       <aside class="speaker-notes" hidden>Pregunta qué representa cada número antes de introducir el código.</aside>
     </section>
-    <section class="slide" data-title="Desarrollar la lección" hidden>
-      <header><div class="eyebrow">CURSO DE JAVA</div><h2>Completa la secuencia de enseñanza</h2></header>
+    <section class="slide" data-title="La secuencia de la lección" hidden>
+      <header class="academic-header"><div class="eyebrow">ORGANIZACIÓN DIDÁCTICA</div><h2>La secuencia de la lección</h2><p class="slide-subtitle">Del ejemplo concreto al modelo, la implementación y la práctica.</p></header>
       <div class="slide-body"><p>Este archivo es una base de navegación, no una lección terminada.</p><p>Reemplaza esta diapositiva con la explicación, modelo visual, implementación, resumen y práctica del tema.</p></div>
     </section>
   </main>

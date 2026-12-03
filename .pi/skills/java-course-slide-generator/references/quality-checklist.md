@@ -78,6 +78,10 @@ Apply this checklist manually after generating the deck. Do not claim an item pa
 ## Course consistency
 
 - [ ] Uses the shared typography, colors, spacing, code, diagram, and motion language.
+- [ ] Every slide has an informative uppercase subject eyebrow, a concise academic sentence-case topic title, and a short explanatory subtitle; no generic teaching-stage label substitutes for the subject.
+- [ ] The subtitle explains rather than repeats the title or body lead; academic phrasing preserves beginner clarity and does not introduce unexplained jargon.
+- [ ] The complete three-level header stays at the upper left, wraps without clipping, and leaves room for the teaching visual at both laptop sizes and narrow widths.
+- [ ] Each slide's `data-title` agrees with its visible title, with heading IDs and accessible references preserved.
 - [ ] Title placement and recurring course identity match other lessons.
 - [ ] Semantic color meanings remain consistent.
 - [ ] The deck does not invent an isolated visual theme.

@@ -83,6 +83,10 @@ body {
   margin-inline: auto;
 }
 .slide-header { flex: 0 0 auto; }
+.academic-header { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; min-width: 0; text-align: left; }
+.academic-header .eyebrow { margin: 0; line-height: 1.3; }
+.slide .academic-header h1, .slide .academic-header h2 { max-width: 100%; font-size: clamp(2rem, 3vw, 3rem); font-weight: 800; line-height: 1.12; overflow-wrap: anywhere; }
+.academic-header .slide-subtitle { margin: 0; max-width: 80ch; color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.4; }
 
 .eyebrow {
   color: var(--highlight);
@@ -535,6 +539,10 @@ a:focus-visible,
   }
 }
 
+@media (min-width: 721px) and (min-height: 761px) and (max-height: 800px) {
+  .slide { padding-block: 16px; gap: 16px; }
+  .academic-header { gap: 6px; }
+}
 @media (min-width: 721px) and (max-height: 760px) {
   .slide { padding: 14px clamp(22px, 4vw, 52px); gap: 11px; }
   .eyebrow { margin-bottom: 4px; font-size: 0.72rem; }
@@ -567,6 +575,7 @@ a:focus-visible,
   .arrow svg { transform: rotate(90deg); }
   .state-row { grid-template-columns: 1fr; }
   pre, .tree { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.82rem; }
+  .code-label { overflow-wrap: anywhere; }
   .svg-desktop { display: none; }
   .svg-mobile { display: block; }
   .controls { gap: 6px; padding: 8px 10px; }
@@ -586,9 +595,9 @@ a:focus-visible,
 
 <!-- SLIDE 1 -->
 <section class="slide" data-title="Arquitectura hexagonal en Spring Boot">
-  <header class="slide-header">
-    <div class="eyebrow">TECSUP · CURSO DE JAVA · ARQUITECTURA</div>
-    <h1>Arquitectura hexagonal en Spring Boot</h1>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">ARQUITECTURA HEXAGONAL</div>
+    <h1>Arquitectura hexagonal en Spring Boot</h1><p class="slide-subtitle">Aislar las reglas de negocio de los cambios de tecnología.</p>
   </header>
   <div class="body split">
     <div class="stack">
@@ -613,10 +622,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 2 -->
-<section class="slide" data-title="El repositorio actual en capas funciona" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Punto de partida · lo que ya construimos</div>
-    <h2>La distribución en capas de Spring Boot ya resuelve esto</h2>
+<section class="slide" data-title="Distribución actual del proyecto" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">ARQUITECTURA EN CAPAS</div>
+    <h2>Distribución actual del proyecto</h2><p class="slide-subtitle">El endpoint funciona de extremo a extremo; el reto aparece cuando el repositorio evoluciona.</p>
   </header>
   <div class="body">
     <p class="lead">Con nuestra estructura actual (<code>controller</code>, <code>service</code>, <code>repository</code>, <code>entity</code>, <code>dto</code>), el endpoint <code>PATCH /pedidos/{id}/cancelar</code> funciona de extremo a extremo.</p>
@@ -655,10 +664,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 3 -->
-<section class="slide" data-title="Dentro de PedidoService: regla y tecnología juntas" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Mirar dentro del servicio actual</div>
-    <h2>La regla de negocio convive con JPA, Spring y DTOs</h2>
+<section class="slide" data-title="Reglas de negocio y tecnologías" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">ACOPLAMIENTO EN EL SERVICIO</div>
+    <h2>Reglas de negocio y tecnologías</h2><p class="slide-subtitle">PedidoService combina la regla de cancelación con detalles de JPA, Spring y HTTP.</p>
   </header>
   <div class="body split wide-left">
     <div>
@@ -701,10 +710,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 4 -->
-<section class="slide" data-title="Cambios reales que llegan al repositorio" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">El proyecto evoluciona · nuevas demandas</div>
-    <h2>Cuatro cambios frecuentes en un backend Spring Boot</h2>
+<section class="slide" data-title="Cambios tecnológicos frecuentes" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">EVOLUCIÓN DEL BACKEND</div>
+    <h2>Cambios tecnológicos frecuentes</h2><p class="slide-subtitle">Persistencia, mensajería, proveedores y canales pueden cambiar mientras las reglas permanecen.</p>
   </header>
   <div class="body">
     <div class="exercise">
@@ -731,10 +740,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 5 -->
-<section class="slide" data-title="Problema 1: migrar PostgreSQL a MongoDB en capas" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Presión 1 · módulos acoplados</div>
-    <h2>Cambiar de base obliga a editar el servicio de negocio</h2>
+<section class="slide" data-title="Migración de PostgreSQL a MongoDB" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PERSISTENCIA · ACOPLAMIENTO</div>
+    <h2>Migración de PostgreSQL a MongoDB</h2><p class="slide-subtitle">La sustitución de JPA obliga a modificar el servicio que contiene la regla de negocio.</p>
   </header>
   <div class="body">
     <p class="lead">La operación «cancelar un pedido según su estado» se llama <strong>caso de uso</strong>. Veamos qué se rompe en el repo actual al reemplazar PostgreSQL/JPA por MongoDB:</p>
@@ -780,10 +789,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 6 -->
-<section class="slide" data-title="Problema 2: integraciones externas invaden el servicio" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Presión 2 · sumar nuevas tecnologías</div>
-    <h2>En la estructura actual, cada integración termina dentro del servicio</h2>
+<section class="slide" data-title="Dependencias dentro del servicio" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">INTEGRACIONES EXTERNAS</div>
+    <h2>Dependencias dentro del servicio</h2><p class="slide-subtitle">Kafka, Stripe y otros clientes se incorporan junto con la lógica de negocio.</p>
   </header>
   <div class="body split wide-left">
     <div>
@@ -817,10 +826,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 7 -->
-<section class="slide" data-title="Problema 3: probar reglas acopladas a infraestructura" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Presión 3 · costo diario al probar</div>
-    <h2>Probar una regla simple arrastra toda la infraestructura</h2>
+<section class="slide" data-title="Infraestructura como obstáculo de prueba" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PRUEBAS DE NEGOCIO</div>
+    <h2>Infraestructura como obstáculo de prueba</h2><p class="slide-subtitle">El servicio acoplado exige preparar dependencias externas incluso para verificar una regla sencilla.</p>
   </header>
   <div class="body">
     <p class="lead">Supón que solo quieres escribir una prueba JUnit para verificar las reglas de <strong>ORD-101</strong>, <strong>ORD-102</strong> y <strong>ORD-999</strong>. Al instanciar el servicio actual, el constructor te exige tres tecnologías:</p>
@@ -857,10 +866,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 8 -->
-<section class="slide" data-title="La idea antes del nombre: aislar el núcleo" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">La idea antes del nombre técnico</div>
-    <h2>Proteger las reglas en el centro y dejar tecnologías en los bordes</h2>
+<section class="slide" data-title="Separación entre negocio y tecnología" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">MODELO CENTRO Y BORDES</div>
+    <h2>Separación entre negocio y tecnología</h2><p class="slide-subtitle">Las reglas permanecen en el núcleo; HTTP, persistencia y mensajería quedan en los bordes.</p>
   </header>
   <div class="body">
     <p class="lead">Separamos lo que representa al negocio (<code>Pedido</code> y sus reglas) de los mecanismos externos que pueden cambiar o sumarse (HTTP, PostgreSQL, MongoDB, Kafka).</p>
@@ -890,10 +899,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 9 (NEW · CLASSIC HEXAGONAL GRAPHIC) -->
-<section class="slide" data-title="El diagrama clásico de la arquitectura hexagonal" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Mapa visual · puertos y adaptadores (Alistair Cockburn)</div>
-    <h2>El diagrama clásico: núcleo, puertos en el borde y adaptadores</h2>
+<section class="slide" data-title="Núcleo, puertos y adaptadores" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">DIAGRAMA CLÁSICO · PUERTOS Y ADAPTADORES</div>
+    <h2>Núcleo, puertos y adaptadores</h2><p class="slide-subtitle">Las tecnologías externas se conectan al núcleo mediante contratos explícitos.</p>
   </header>
   <div class="body">
     <svg class="svg-desktop" viewBox="0 0 1160 348" role="img" aria-labelledby="hex-classic-title hex-classic-desc">
@@ -1010,10 +1019,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 9 -->
-<section class="slide" data-title="Prerrequisitos y ruta para reorganizar el repo" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Ruta · después de entender el problema</div>
-    <h2>Qué usaremos y cómo reorganizaremos el repositorio</h2>
+<section class="slide" data-title="Ruta de reorganización del repositorio" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PRERREQUISITOS Y SECUENCIA</div>
+    <h2>Ruta de reorganización del repositorio</h2><p class="slide-subtitle">Cuatro pasos conectan el modelo de dominio, los puertos, Spring y las pruebas.</p>
   </header>
   <div class="body">
     <div class="triplet">
@@ -1032,10 +1041,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 11 (NEW · MODEL VS ENTITY) -->
-<section class="slide" data-title="Diferencia entre Model y Entity y por qué tener el Model" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 1 · separar negocio de persistencia</div>
-    <h2>¿Cuál es la diferencia entre <code>Model</code> y <code>Entity</code>?</h2>
+<section class="slide" data-title="Model y Entity" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">MODELO DE DOMINIO Y PERSISTENCIA</div>
+    <h2><code>Model</code> y <code>Entity</code></h2><p class="slide-subtitle">El modelo representa conceptos y reglas del negocio; la entidad refleja cómo se guardan.</p>
   </header>
   <div class="body">
     <div class="split">
@@ -1067,10 +1076,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 12 -->
-<section class="slide" data-title="El modelo Pedido en código Java puro" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 1 · el modelo de dominio en código</div>
-    <h2>Así protege las reglas nuestro modelo <code>Pedido</code></h2>
+<section class="slide" data-title="El modelo Pedido" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">MODELO DE DOMINIO · JAVA</div>
+    <h2>El modelo <code>Pedido</code></h2><p class="slide-subtitle">Sus operaciones hacen cumplir las reglas sin depender de un framework.</p>
   </header>
   <div class="body split wide-left">
     <div>
@@ -1114,10 +1123,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 13 -->
-<section class="slide" data-title="Dominio y aplicación dentro del núcleo" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 1 · dos capas internas del núcleo</div>
-    <h2>Dominio y Aplicación: ¿qué hace cada uno dentro del núcleo?</h2>
+<section class="slide" data-title="Dominio y aplicación" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">ESTRUCTURA DEL NÚCLEO</div>
+    <h2>Dominio y aplicación</h2><p class="slide-subtitle">El dominio expresa reglas; la aplicación coordina casos de uso.</p>
   </header>
   <div class="body">
     <p class="lead">Dentro del núcleo separamos <strong>qué reglas cumple el objeto</strong> (Dominio) de <strong>en qué orden se ejecuta la operación</strong> (Aplicación).</p>
@@ -1157,10 +1166,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 14 (NEW · INFRASTRUCTURE LAYER) -->
-<section class="slide" data-title="La capa de Infraestructura: qué vive fuera del núcleo" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 1 · fuera del núcleo</div>
-    <h2>Infraestructura: ¿qué vive fuera del núcleo?</h2>
+<section class="slide" data-title="Tecnologías fuera del núcleo" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">INFRAESTRUCTURA · BORDE EXTERIOR</div>
+    <h2>Tecnologías fuera del núcleo</h2><p class="slide-subtitle">Los adaptadores conectan el núcleo con bases de datos, servicios y protocolos.</p>
   </header>
   <div class="body">
     <p class="lead">Todo lo que depende de <strong>Spring, HTTP, bases de datos, Kafka o APIs externas</strong> vive en <code>infrastructure</code>. Responde a: <em>«¿con qué tecnología concreta nos conectamos?»</em></p>
@@ -1188,10 +1197,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 12 -->
-<section class="slide" data-title="Puerto de entrada: qué ofrece la aplicación" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 2 · contratos en el borde del núcleo</div>
-    <h2>El puerto de entrada declara la operación disponible</h2>
+<section class="slide" data-title="Contrato de la operación disponible" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PUERTO DE ENTRADA</div>
+    <h2>Contrato de la operación disponible</h2><p class="slide-subtitle">El núcleo ofrece el caso de uso sin conocer quién lo invoca.</p>
   </header>
   <div class="body split">
     <div>
@@ -1219,10 +1228,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 13 -->
-<section class="slide" data-title="Puertos de salida: persistencia y mensajería" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 2 · capacidades que necesita el núcleo</div>
-    <h2>Los puertos de salida declaran qué necesita la aplicación</h2>
+<section class="slide" data-title="Capacidades requeridas por la aplicación" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PUERTOS DE SALIDA</div>
+    <h2>Capacidades requeridas por la aplicación</h2><p class="slide-subtitle">Los contratos expresan qué servicios necesita el núcleo sin fijar su tecnología.</p>
   </header>
   <div class="body">
     <div class="split">
@@ -1248,10 +1257,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 14 -->
-<section class="slide" data-title="El caso de uso desacoplado" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 2 · implementación en el núcleo</div>
-    <h2><code>CancelarPedidoService</code> depende solo de los puertos</h2>
+<section class="slide" data-title="CancelarPedidoService" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">CASO DE USO · NÚCLEO</div>
+    <h2><code>CancelarPedidoService</code></h2><p class="slide-subtitle">La lógica coordina contratos, no implementaciones concretas de infraestructura.</p>
   </header>
   <div class="body split wide-left">
     <div>
@@ -1295,10 +1304,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 15 -->
-<section class="slide" data-title="Qué son los adaptadores: tecnologías en los bordes" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 2 · conectar el mundo exterior</div>
-    <h2>Los adaptadores traducen cada tecnología hacia un puerto</h2>
+<section class="slide" data-title="Traducción entre tecnología y contratos" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">ADAPTADORES · CONEXIÓN EXTERNA</div>
+    <h2>Traducción entre tecnología y contratos</h2><p class="slide-subtitle">Cada adaptador implementa o invoca el puerto correspondiente.</p>
   </header>
   <div class="body">
     <p class="lead">Un <strong>adaptador</strong> es la clase Java que conecta una tecnología externa (HTTP, JPA, MongoDB, Kafka) con un puerto del núcleo.</p>
@@ -1347,10 +1356,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 16 -->
-<section class="slide" data-title="Adaptador de entrada: PedidoController" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 2 · adaptador web</div>
-    <h2>El controlador traduce HTTP al puerto y el resultado a códigos web</h2>
+<section class="slide" data-title="PedidoController y el puerto de entrada" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">ADAPTADOR DE ENTRADA · HTTP</div>
+    <h2><code>PedidoController</code> y el puerto de entrada</h2><p class="slide-subtitle">El controlador convierte la solicitud web en una llamada al caso de uso y traduce su respuesta.</p>
   </header>
   <div class="body split wide-left">
     <div>
@@ -1389,10 +1398,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 17 (NEW) -->
-<section class="slide" data-title="Múltiples adaptadores de entrada: HTTP, @Scheduled y eventos" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Reutilizar el núcleo · varios canales de entrada</div>
-    <h2>Un mismo puerto de entrada atiende HTTP, tareas programadas y eventos</h2>
+<section class="slide" data-title="Un puerto, varios adaptadores" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">CANALES DE ENTRADA</div>
+    <h2>Un puerto, varios adaptadores</h2><p class="slide-subtitle">HTTP, tareas programadas y eventos pueden invocar el mismo caso de uso.</p>
   </header>
   <div class="body split wide-left">
     <div>
@@ -1426,10 +1435,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 18 -->
-<section class="slide" data-title="Cambio de persistencia: JPA, JDBC nativo o MongoDB" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Adaptador de salida · persistencia intercambiable</div>
-    <h2>Cambiar de motor o de librería SQL queda aislado en un adaptador</h2>
+<section class="slide" data-title="Persistencia intercambiable" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">ADAPTADOR DE SALIDA · PERSISTENCIA</div>
+    <h2>Persistencia intercambiable</h2><p class="slide-subtitle">JPA, JDBC nativo o MongoDB implementan el contrato sin cambiar la regla del caso de uso.</p>
   </header>
   <div class="body split wide-left">
     <div>
@@ -1466,10 +1475,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 18 -->
-<section class="slide" data-title="Cambio 2 resuelto: PedidoKafkaAdapter" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Cambio 2 resuelto · agregar una tecnología nueva</div>
-    <h2>Kafka entra como un adaptador sin ensuciar el caso de uso</h2>
+<section class="slide" data-title="PedidoKafkaAdapter" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">ADAPTADOR DE EVENTOS · KAFKA</div>
+    <h2><code>PedidoKafkaAdapter</code></h2><p class="slide-subtitle">La mensajería se incorpora en el borde y mantiene independiente el caso de uso.</p>
   </header>
   <div class="body split wide-left">
     <div>
@@ -1504,10 +1513,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 20 (NEW) -->
-<section class="slide" data-title="Más allá de BD y Kafka: puertos en proyectos reales" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">El mismo patrón en todo el backend</div>
-    <h2>Más allá de BD y Kafka: dónde más brillan puertos y adaptadores</h2>
+<section class="slide" data-title="Más proveedores, mismos contratos" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">APLICACIONES DEL PATRÓN</div>
+    <h2>Más proveedores, mismos contratos</h2><p class="slide-subtitle">Pagos, correo y archivos también pueden cambiar mediante adaptadores.</p>
   </header>
   <div class="body">
     <p class="lead">En producción rara vez migras de PostgreSQL a MongoDB cada mes, pero <strong>sí cambias proveedores externos, almacenamiento y clientes HTTP</strong> con frecuencia:</p>
@@ -1546,10 +1555,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 19 -->
-<section class="slide" data-title="Diagrama 1: flujo en tiempo de ejecución" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Diagrama 1 · qué ocurre al ejecutarse</div>
-    <h2>En ejecución, las llamadas viajan y regresan por los puertos</h2>
+<section class="slide" data-title="Llamadas a través de los puertos" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">FLUJO EN TIEMPO DE EJECUCIÓN</div>
+    <h2>Llamadas a través de los puertos</h2><p class="slide-subtitle">Las solicitudes entran al núcleo y sus necesidades salen hacia adaptadores concretos.</p>
   </header>
   <div class="body">
     <svg class="svg-desktop" viewBox="0 0 1180 192" role="img" aria-labelledby="rt-desk-title rt-desk-desc">
@@ -1630,10 +1639,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 20 -->
-<section class="slide" data-title="Diagrama 2: inversión de dependencias en el código" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Diagrama 2 · dependencias de compilación (import)</div>
-    <h2>En el código fuente, todos los adaptadores apuntan hacia el núcleo</h2>
+<section class="slide" data-title="Dirección hacia el núcleo" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">DEPENDENCIAS DE CÓDIGO</div>
+    <h2>Dirección hacia el núcleo</h2><p class="slide-subtitle">Las implementaciones externas dependen de los contratos definidos por la aplicación.</p>
   </header>
   <div class="body">
     <p class="lead">Una <strong>dependencia en código</strong> significa que una clase necesita importar otro tipo para compilar. Aquí está la diferencia clave con el repositorio en capas:</p>
@@ -1689,10 +1698,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 21 -->
-<section class="slide" data-title="Cableado en Spring Boot: @Configuration y @Bean" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 3 · ensamblar las piezas al iniciar</div>
-    <h2>Spring conecta el núcleo puro con los adaptadores activos</h2>
+<section class="slide" data-title="Ensamblaje de núcleo y adaptadores" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">CONFIGURACIÓN · SPRING BOOT</div>
+    <h2>Ensamblaje de núcleo y adaptadores</h2><p class="slide-subtitle">La configuración crea las implementaciones y las conecta al iniciar la aplicación.</p>
   </header>
   <div class="body split wide-left">
     <div>
@@ -1724,10 +1733,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 22 -->
-<section class="slide" data-title="Nueva distribución del repositorio" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 3 · del repositorio en capas al repositorio hexagonal</div>
-    <h2>Cómo se reorganizan las carpetas en el mismo proyecto Spring</h2>
+<section class="slide" data-title="Organización hexagonal del proyecto" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">ESTRUCTURA DEL REPOSITORIO</div>
+    <h2>Organización hexagonal del proyecto</h2><p class="slide-subtitle">Las carpetas reflejan el núcleo, sus contratos y los adaptadores tecnológicos.</p>
   </header>
   <div class="body split wide-right align-start">
     <div class="stack">
@@ -1762,10 +1771,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 23 -->
-<section class="slide" data-title="Probar reglas sin BD ni Kafka" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 4 · recompensa inmediata al probar</div>
-    <h2>Probamos ORD-101, ORD-102 y ORD-999 en milisegundos con dobles en memoria</h2>
+<section class="slide" data-title="Reglas verificables en memoria" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PRUEBAS UNITARIAS · CASO DE USO</div>
+    <h2>Reglas verificables en memoria</h2><p class="slide-subtitle">ORD-101, ORD-102 y ORD-999 se prueban sin iniciar PostgreSQL ni Kafka.</p>
   </header>
   <div class="body split wide-left">
     <div>
@@ -1803,10 +1812,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 24 -->
-<section class="slide" data-title="Pruebas de integración: validar adaptadores y HTTP" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Paso 4 · lo que las pruebas unitarias NO cubren</div>
-    <h2>Integración comprueba JPA, MongoDB, Kafka y HTTP reales</h2>
+<section class="slide" data-title="Verificación de adaptadores reales" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PRUEBAS DE INTEGRACIÓN</div>
+    <h2>Verificación de adaptadores reales</h2><p class="slide-subtitle">Las pruebas de integración validan la conexión con JPA, MongoDB, Kafka y HTTP.</p>
   </header>
   <div class="body">
     <p class="lead">Un doble en memoria confirma la lógica del núcleo, pero <strong>no demuestra</strong> que una consulta SQL, un documento MongoDB o un envío a Kafka funcionen de verdad.</p>
@@ -1845,10 +1854,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 25 -->
-<section class="slide" data-title="Alcance real: aislar código no migra datos ni infraestructura" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Realismo técnico · límites de la arquitectura</div>
-    <h2>Cambiar un adaptador ayuda, pero no resuelve toda la migración</h2>
+<section class="slide" data-title="Alcance de sustituir un adaptador" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">LÍMITES DE LA ARQUITECTURA</div>
+    <h2>Alcance de sustituir un adaptador</h2><p class="slide-subtitle">Aislar código no migra datos ni configura por sí solo la infraestructura nueva.</p>
   </header>
   <div class="body">
     <div class="flow" role="group" aria-label="Cambiar código de adaptador no equivale a migrar datos ni infraestructura">
@@ -1867,10 +1876,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 26 -->
-<section class="slide" data-title="Trade-offs: capas frente a hexagonal" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Criterio de ingeniería · beneficios y costos</div>
-    <h2>Cuándo basta con capas y cuándo compensa hexagonal</h2>
+<section class="slide" data-title="Capas y arquitectura hexagonal" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">CRITERIO DE DISEÑO</div>
+    <h2>Capas y arquitectura hexagonal</h2><p class="slide-subtitle">La complejidad adicional compensa cuando la flexibilidad requerida justifica su costo.</p>
   </header>
   <div class="body">
     <div class="table-wrap" tabindex="0" role="region" aria-label="Comparación entre arquitectura en capas y hexagonal">
@@ -1908,10 +1917,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 29 -->
-<section class="slide" data-title="Resumen: qué cambia y qué permanece protegido" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Resumen · volver a los cuatro cambios del repositorio</div>
-    <h2>Las reglas de ORD-101 y ORD-102 permanecen; las tecnologías cambian en los bordes</h2>
+<section class="slide" data-title="Reglas estables, bordes intercambiables" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">SÍNTESIS · REGLAS Y TECNOLOGÍAS</div>
+    <h2>Reglas estables, bordes intercambiables</h2><p class="slide-subtitle">ORD-101 y ORD-102 conservan su comportamiento mientras evolucionan las tecnologías externas.</p>
   </header>
   <div class="body">
     <div class="quad">
@@ -1942,10 +1951,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 30 -->
-<section class="slide" data-title="Práctica: aislar reglas ante cambios de tecnología" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Práctica · sin solución completa</div>
-    <h2>Prepara un caso de uso para cambiar tecnologías sin tocar sus reglas</h2>
+<section class="slide" data-title="Diseño de un caso de uso desacoplado" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PRÁCTICA · ARQUITECTURA HEXAGONAL</div>
+    <h2>Diseño de un caso de uso desacoplado</h2><p class="slide-subtitle">Define cómo cambiar una tecnología externa sin alterar las reglas de negocio.</p>
   </header>
   <div class="body">
     <div class="exercise">

@@ -3,7 +3,6 @@ package com.tienda.pedidos.infrastructure.adapter.out.persistence.jpa;
 import com.tienda.pedidos.application.port.out.PedidoRepositoryPort;
 import com.tienda.pedidos.domain.model.EstadoPedido;
 import com.tienda.pedidos.domain.model.Pedido;
-import org.springframework.context.annotation.Profile;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
@@ -15,7 +14,6 @@ import java.util.Optional;
  * Adaptador de salida JPA para PostgreSQL: confina Spring Data JPA detrás de PedidoRepositoryPort.
  */
 @Repository
-@Profile("postgres")
 public class PedidoJpaAdapter implements PedidoRepositoryPort {
 
     private final SpringDataPedidoRepository jpaRepository;

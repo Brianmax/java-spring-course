@@ -24,6 +24,12 @@ La presentación [Programación orientada a objetos en Java](lessons/java-poo.ht
 
 ## Agregar contenido
 
+Para crear un proyecto inicial para estudiantes, usa la skill `java-student-project` (en OpenCode: `@java-student-project`). Entrega la configuración, dependencias, inicializador y README técnico de ejecución, sin resolver el tema ni generar instrucciones de ejercicios o pruebas. La [skill canónica](.pi/skills/java-student-project/SKILL.md) conserva estos criterios; `java-teaching-project` queda para implementaciones completas o soluciones del instructor solicitadas explícitamente.
+
+Para solicitar solo la guía de solución del docente, usa `java-teacher-guide` (en OpenCode: `@java-teacher-guide`). La [skill canónica](.pi/skills/java-teacher-guide/SKILL.md) exige rutas y contenido completo de cada archivo creado o modificado, sin alterar el starter. Después de escribirla, un agente `guide-only-rebuilder` nuevo debe reconstruir el proyecto usando únicamente la guía y una copia limpia del baseline de estudiantes. Si falla por la guía, se corrige y se repite desde cero con otro agente, hasta tres intentos. La verificación requiere un entorno realmente aislado y comprobar compilación, arranque y comportamiento; configurar el agente no crea ese entorno. Si falta, se informa como bloqueada, no como exitosa.
+
+Para preparar un tema completo para clase, usa `java-teaching-project`: alcance → planificación → implementación de referencia → colección Postman JSON y verificación → baseline funcional sin el tema nuevo → guía docente → reconstrucción aislada usando solo baseline y guía → verificación de la réplica y revisión final. El agente `api-verifier` ejecuta las colecciones; si falla una implementación se corrige antes de avanzar. El baseline conserva la aplicación previa: para JWT, una API de negocio operativa sin la seguridad que se implementará en clase. No se generan pruebas JUnit ni consignas para estudiantes por defecto. Solo se considera listo para enseñar cuando referencia, baseline y réplica funcionan con evidencia de ejecución.
+
 Para publicar una lección, agrega su archivo HTML en `lessons/` y enlázalo desde `lessons/index.html` y la página de inicio. Para publicar un proyecto, agrega una página o carpeta dentro de `projects/` y enlázala desde `projects/index.html`.
 
 Para agregar una colección de ejercicios, añade una tarjeta en `exercises/index.html` con su tema, descripción y enlace al enunciado. Puede enlazar al original en GitHub o a una página HTML local dentro de `exercises/`, con atribución si adapta otro material.

@@ -55,12 +55,27 @@ Because lessons must work offline with no external fonts, use robust local/syste
 --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 ```
 
-Use bold, compact headings with sentence case. A small accent rule, eyebrow, or geometric mark can reinforce course identity without fixing a brand color or copying a logo.
+Use bold, compact headings with sentence case. Every slide uses the academic header hierarchy below; academic means precise and well organized, not difficult language.
+
+### Academic slide headers
+
+Use these three visible levels on **every slide**, including openings, section dividers, summaries, and exercises:
+
+1. **Subject label:** a small uppercase eyebrow naming the relevant subject or category, such as `ARQUITECTURA DE SEGURIDAD`. Prefer informative categories over generic teaching-stage labels such as “EL CONCEPTO” or “UNA IDEA SENCILLA”.
+2. **Topic title:** a concise academic title in Spanish sentence case, usually a noun phrase, such as “La cadena de filtros de Spring Security”. Name the subject rather than using a long conversational claim, rhetorical question, instruction, or benefit as the headline. Preserve proper names and code identifiers.
+3. **Explanatory subtitle:** one short sentence or phrase stating the focus, mechanism, or scope, such as “Un mecanismo de validación previo al controlador.” It should explain rather than repeat the title and should not duplicate the opening body paragraph.
+
+Use a semantic header with class `academic-header` alongside any existing header class, one `h1` or `h2` for the title, and a paragraph with class `slide-subtitle`. Keep `data-title` consistent with the visible topic title so navigation does not retain the old headline. Preserve existing heading IDs and accessible relationships.
+
+Keep all three levels together at the upper left of the safe area with compact, consistent spacing. The title uses `--text`; the subject label uses `--highlight`; the subtitle uses readable `--muted` text, approximately 1.05–1.25rem with a 1.4 line height. Let text wrap naturally without truncation or fixed header heights. Do not shrink body text or code to accommodate an overlong header; shorten the header first.
+
+For existing decks, an old explanatory headline often becomes the subtitle while the new title names its topic. Preserve the claim's meaning and qualifications. Introductory headers must remain concrete and accessible: “El registro de una compra” can introduce a purchase before object-oriented terminology is earned. This hierarchy does not authorize reordering the lesson or replacing concrete explanations with formal labels.
 
 Recommended hierarchy (responsive with `clamp`):
 
 - deck/section title: 3–4.5rem, weight 750–800
 - slide title: 2–3rem, weight 700–800
+- explanatory subtitle: 1.05–1.25rem, line height approximately 1.4
 - body: 1.1–1.45rem, line height 1.45–1.6
 - label/eyebrow: 0.75–0.9rem, uppercase, letter spacing 0.12em
 - code: 0.9–1.15rem, line height 1.5
@@ -72,9 +87,9 @@ Keep line lengths short. Avoid shrinking text to fit; split an overcrowded slide
 - Use a 16:9 presentation stage (`aspect-ratio: 16 / 9`) sized to the available viewport. When the deck is designed for full-screen use, let the stage fill the viewport; do not place it inside a second card or leave wide unused page gutters.
 - Slides occupy the same stage and use a consistent safe area, approximately `clamp(1.5rem, 4vw, 4rem)`.
 - Use an 8px spacing rhythm: 8, 16, 24, 32, 48, 64.
-- Keep slide titles and their eyebrows at the upper left of the safe area, including title and section-divider slides.
-- Group the explanation, diagrams, examples, and callouts below the title and vertically center that group in the remaining stage space. Keep panels at their natural height. When the group is taller than the available space, let it start below the title and scroll in reading order without clipping.
-- Keep titles and their sizes fixed while adapting the content below them to the available stage. Classify density by the natural height of the body group divided by the safe vertical space remaining after the title: **roomy** below 70%, **balanced** from 70% through 85%, and **dense** above 85% or when content reaches the controls.
+- Keep each complete academic header (subject label, title, and subtitle) at the upper left of the safe area, including title and section-divider slides.
+- Group the explanation, diagrams, examples, and callouts below the complete header and vertically center that group in the remaining stage space. Keep panels at their natural height. When the group is taller than the available space, let it start below the header and scroll in reading order without clipping.
+- Keep header typography consistent while adapting the content below it to the available stage. Classify density by the natural height of the body group divided by the safe vertical space remaining after the complete header: **roomy** below 70%, **balanced** from 70% through 85%, and **dense** above 85% or when content reaches the controls.
 - For roomy slides, enlarge body text, diagram labels, panels, and row spacing together in small steps toward 75–80% of the available height. Keep the hierarchy between body text, labels, and code. Balanced slides keep the baseline sizing. For dense slides, simplify or rearrange first and split the teaching point if it still crowds the safe area; reduce font size only as a last resort and keep it comfortably readable.
 - On narrow screens, stack diagrams and comparisons in reading order and allow scrolling where needed. Do not reduce type just to force the desktop composition into a small viewport.
 - Keep navigation/progress chrome quiet and outside the core content when possible.
@@ -150,7 +165,7 @@ Use ease-out for entrances and ease-in-out for state changes. Animate opacity an
 
 ## Recurring course identity
 
-Include a small course/topic eyebrow on title/section slides and a subtle lesson/topic label in deck chrome. The real institution name may appear where appropriate, but is not a color or logo requirement. Do not use an external logo or remote brand asset. A small abstract geometric mark made with CSS or inline SVG is allowed.
+Use the subject eyebrow in every academic slide header and a subtle lesson/course label in deck chrome. Do not replace the informative subject eyebrow with the institution name. The real institution name may appear elsewhere where appropriate, but is not a color or logo requirement. Do not use an external logo or remote brand asset. A small abstract geometric mark made with CSS or inline SVG is allowed.
 
 ## Responsive and accessible behavior
 

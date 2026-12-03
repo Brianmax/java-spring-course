@@ -1,0 +1,5 @@
+/solution/target/
+/baseline/target/
+/solution/.idea/
+/baseline/.idea/
+*.iml

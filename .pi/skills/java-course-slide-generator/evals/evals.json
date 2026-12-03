@@ -8,6 +8,7 @@
       "expected_output": "One offline Spanish HTML deck with a concrete inventory example, an accurate while flow, incremental Java, and an exercise.",
       "assertions": [
         "The first explanation shows a concrete situation before loop terminology or syntax.",
+        "Every slide uses an uppercase subject label, a concise academic topic title, and an explanatory subtitle without replacing the concrete beginner explanation.",
         "The diagram checks the condition before the body, visibly returns to the condition, and has a distinct exit.",
         "Names, quantities, condition, updates, and expected results agree across the diagram and code.",
         "The exercise visibly includes an objective, starting point, constraints, and expected outcome without a complete solution.",
@@ -24,6 +25,7 @@
         "The agent reads the existing methods section and surrounding slides before planning edits.",
         "The visible explanation distinguishes a parameter from the concrete argument supplied by a call.",
         "The declaration, call, values, and result agree with the existing order example.",
+        "New or revised slides use the shared three-level academic header and keep navigation titles consistent with visible titles.",
         "A diff shows no unrelated section changes or curriculum reordering.",
         "The complete edited deck passes static validation; browser checks and unverified items are reported separately."
       ]

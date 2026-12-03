@@ -1,0 +1,45 @@
+{
+  "info": {
+    "_postman_id": "de9e073b-70c6-4a5c-8fdb-6c9853774af2",
+    "name": "Spring Security JWT - prerequisite baseline API",
+    "description": "Prerequisite-only API checks. The product routes are intentionally unauthenticated.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key":"baseUrl","value":"http://127.0.0.1:8080"}
+  ],
+  "item": [
+    {
+      "name":"List seeded products",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":[
+        "pm.test('Product list has stable IDs and fields', function () { pm.response.to.have.status(200); const products=pm.response.json(); pm.expect(products).to.have.length(3); pm.expect(products.map(product=>product.id)).to.eql([1,2,3]); pm.expect(products[0]).to.include({id:1,name:'Café',price:12.5}); });"
+      ]}}],
+      "request":{"method":"GET","url":"{{baseUrl}}/api/products"},
+      "response":[]
+    },
+    {
+      "name":"Look up product 2",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":[
+        "pm.test('Product 2 fields are stable', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.eql({id:2,name:'Té',price:8.75}); });"
+      ]}}],
+      "request":{"method":"GET","url":"{{baseUrl}}/api/products/2"},
+      "response":[]
+    },
+    {
+      "name":"Unknown product returns not found",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":[
+        "pm.test('Missing product returns 404 without a product body', function () { pm.response.to.have.status(404); pm.expect(pm.response.text()).not.to.include('Chocolate'); });"
+      ]}}],
+      "request":{"method":"GET","url":"{{baseUrl}}/api/products/987654"},
+      "response":[]
+    },
+    {
+      "name":"Repeat product list read",
+      "event":[{"listen":"test","script":{"type":"text/javascript","exec":[
+        "pm.test('Repeated list read returns the same prerequisite data', function () { pm.response.to.have.status(200); const products=pm.response.json(); pm.expect(products).to.have.length(3); pm.expect(products.map(product=>product.id)).to.eql([1,2,3]); pm.expect(products[2]).to.include({id:3,name:'Chocolate',price:15}); });"
+      ]}}],
+      "request":{"method":"GET","url":"{{baseUrl}}/api/products"},
+      "response":[]
+    }
+  ]
+}

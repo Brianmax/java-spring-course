@@ -3,6 +3,7 @@ package com.tienda.pedidos.application.service;
 import com.tienda.pedidos.application.fake.NotificadorEnMemoria;
 import com.tienda.pedidos.application.fake.ReembolsoEnMemoria;
 import com.tienda.pedidos.application.fake.RepositorioPedidosEnMemoria;
+import com.tienda.pedidos.application.port.in.PedidosUseCases;
 import com.tienda.pedidos.domain.exception.PedidoDuplicadoException;
 import com.tienda.pedidos.domain.exception.PedidoNoCancelableException;
 import com.tienda.pedidos.domain.model.EstadoPedido;
@@ -25,7 +26,7 @@ class PedidoUseCaseServiceTest {
     private RepositorioPedidosEnMemoria repositorio;
     private NotificadorEnMemoria notificador;
     private ReembolsoEnMemoria reembolsos;
-    private PedidoUseCaseService service;
+    private PedidosUseCases service;
 
     @BeforeEach
     void setUp() {

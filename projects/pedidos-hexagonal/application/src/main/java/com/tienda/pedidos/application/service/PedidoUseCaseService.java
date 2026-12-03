@@ -1,10 +1,6 @@
 package com.tienda.pedidos.application.service;
 
-import com.tienda.pedidos.application.port.in.CancelarPedidoUseCase;
-import com.tienda.pedidos.application.port.in.ConsultarPedidoUseCase;
-import com.tienda.pedidos.application.port.in.CrearPedidoUseCase;
-import com.tienda.pedidos.application.port.in.EntregarPedidoUseCase;
-import com.tienda.pedidos.application.port.in.ExpirarPedidosVencidosUseCase;
+import com.tienda.pedidos.application.port.in.PedidosUseCases;
 import com.tienda.pedidos.application.port.out.NotificarEventoPedidoPort;
 import com.tienda.pedidos.application.port.out.PedidoRepositoryPort;
 import com.tienda.pedidos.application.port.out.ProcesarReembolsoPort;
@@ -20,12 +16,7 @@ import java.util.Optional;
 /**
  * Servicio de aplicación en Java puro: coordina casos de uso mediante puertos sin importar Spring ni JPA.
  */
-public class PedidoUseCaseService implements
-        CrearPedidoUseCase,
-        ConsultarPedidoUseCase,
-        CancelarPedidoUseCase,
-        EntregarPedidoUseCase,
-        ExpirarPedidosVencidosUseCase {
+public class PedidoUseCaseService implements PedidosUseCases {
 
     private final PedidoRepositoryPort pedidos;
     private final NotificarEventoPedidoPort notificador;

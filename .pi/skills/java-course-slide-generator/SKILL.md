@@ -61,6 +61,7 @@ After the concrete opening, develop the mental model and mechanics before implem
 ### Language and continuity
 
 - Match the lesson's established language. In this course, teach and label slides in clear Spanish.
+- Use the shared design system's **academic three-level header on every slide**: uppercase subject/category eyebrow, concise sentence-case topic title (normally a noun phrase), and a short explanatory subtitle. Keep the title precise rather than conversational; keep the subtitle and body beginner-friendly. Synchronize `data-title` with the visible topic title. Academic headers do not replace the concrete teaching sequence or justify introducing jargon early.
 - Define an idea in ordinary words before introducing its technical name. Keep jargon off the first explanatory slide; introduce technical terms on the next step and define them in place.
 - Carry one concrete example through the conceptual and technical explanations. Preserve the same names, values, units, and event. For example, if an unread-message count goes from 3 to 4, make the Java variable, arithmetic, and printed result follow that same change.
 - Name code variables for their role or domain rather than only their order: when teaching two orders, `pedido1` and `pedido2` are clearer than `primero` and `segundo` unless the ordering itself matters. Keep names identical in declarations, calls, diagrams, accessible descriptions, and explanations across connected slides. Distinguish a variable's name from the object's identity (for example, `pedido1` can point to A-17 and later to C-19).
@@ -78,7 +79,7 @@ After the concrete opening, develop the mental model and mechanics before implem
 ## Plan, implement, review
 
 1. Read repository context and the target's neighboring slides. Select the route above and load the applicable references.
-2. Produce its concrete plan before coding. Choose visuals by meaning (relationships, runtime state, flow, timeline), not by a repeated card template. Include misconceptions and acceptance checks. One slide normally makes one teaching point.
+2. Produce its concrete plan before coding. Specify each slide's subject label, academic topic title, explanatory subtitle, and distinct learner-facing teaching message. Choose visuals by meaning (relationships, runtime state, flow, timeline), not by a repeated card template. Include misconceptions and acceptance checks. One slide normally makes one teaching point.
 3. For nontrivial implementation, use a `slide-implementer` when supported and permitted by the host. Supply the plan, target file, scope, references, and checks. Keep one writer per HTML file. If agents are unavailable, perform the same stages sequentially and report that fallback; do not invent tool names or change model settings.
 4. Review the diff against the plan. For substantial work or uncertain clarity, request a read-only `slide-reviewer` if available. Findings must include slide, evidence, severity, and correction. The primary agent owns integration and final acceptance.
 5. Validate, fix, and repeat the affected checks. Do not enlarge scope or redesign unrelated slides in response to incidental findings; report unrelated issues separately.

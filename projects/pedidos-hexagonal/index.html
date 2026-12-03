@@ -27,12 +27,12 @@
           <small id="archive-size">Solo este proyecto · ZIP</small>
         </div>
       </div>
-      <div class="project-tags"><span class="java-tag">Java 21</span><span>Spring Boot 4.1.2 · 3 submódulos</span><span id="source-count">38 archivos Java</span></div>
+      <div class="project-tags"><span class="java-tag">Java 21</span><span>Spring Boot 4.1.2 · 3 submódulos</span><span id="source-count">33 archivos Java</span></div>
     </header>
     <noscript><p>Activa JavaScript para explorar el código aquí, o descarga el proyecto con el botón de arriba.</p></noscript>
     <section class="browser" id="project-browser" data-default-file="domain/src/main/java/com/tienda/pedidos/domain/model/Pedido.java" aria-label="Explorador de código">
       <details class="file-sidebar" id="file-sidebar" open>
-        <summary>Archivos <span id="file-count">47</span></summary>
+        <summary>Archivos <span id="file-count">40</span></summary>
         <label class="file-filter"><span>Buscar archivo</span><input id="file-filter" type="search" placeholder="Nombre o carpeta…" autocomplete="off" spellcheck="false" aria-controls="file-tree"></label>
         <nav class="file-tree" id="file-tree" aria-label="Archivos del proyecto"></nav>
         <p class="search-status" id="search-status" role="status"></p>
@@ -58,7 +58,7 @@
       <ol>
         <li><strong>Descarga y extrae</strong>Descomprime el ZIP para obtener la carpeta <code>pedidos-hexagonal</code>.</li>
         <li><strong>Abre el proyecto</strong>Abre la carpeta raíz en IntelliJ IDEA y selecciona un JDK 21. Maven reconoce los tres submódulos.</li>
-        <li><strong>Ejecuta las pruebas</strong>Corre <code>./mvnw test</code> para validar dominio, casos de uso y adaptadores con dobles en memoria.</li>
+        <li><strong>Prepara PostgreSQL y ejecuta las pruebas</strong>Con la base <code>pedidos</code> disponible en <code>localhost:5432</code> (usuario <code>postgres</code>, contraseña local <code>admin</code>), corre <code>./mvnw test</code> para validar dominio, casos de uso y adaptadores.</li>
         <li><strong>Arranca la API</strong>Ejecuta <code>./mvnw package -DskipTests</code>, luego <code>java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar</code> y verifica los endpoints con <code>./scripts/check_api.sh</code>.</li>
       </ol>
     </section>

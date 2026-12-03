@@ -6,7 +6,7 @@ Esta guía permite recrear desde cero un proyecto completo y ejecutable de **arq
 
 1. Usar **submódulos Maven** para impedir en compilación que el núcleo importe Spring, JPA o SDKs externos.
 2. Separar el **Model de dominio** (`Pedido`) de la **Entity JPA** (`PedidoEntity`) y proteger reglas sin `setters` públicos.
-3. Definir **puertos de entrada y salida** para conectar múltiples canales (HTTP REST y `@Scheduled`) y múltiples proveedores (Memoria ↔ PostgreSQL/JPA, Stripe ↔ Culqi, eventos por log).
+3. Definir **puertos de entrada y salida** para conectar múltiples canales (HTTP REST y `@Scheduled`) con PostgreSQL/JPA, reembolsos simulados y eventos por log.
 4. Probar las reglas de negocio en milisegundos con **dobles en memoria** y verificar la API con un script `curl`.
 
 ---
@@ -16,7 +16,7 @@ Esta guía permite recrear desde cero un proyecto completo y ejecutable de **arq
 - **Java 21** (`java -version` debe mostrar `21.x`).
 - **Maven 3.9+** (`mvn -version`) o **Maven Wrapper** (`./mvnw` / `mvnw.cmd`).
 - **curl** para ejecutar el script de verificación HTTP.
-- **Opcional:** **Docker** o **PostgreSQL 16** local si deseas probar el perfil `postgres`.
+- **PostgreSQL 16**, iniciado y accesible en `localhost:5432`. Se necesita para ejecutar la aplicación y las pruebas HTTP; las pruebas del núcleo no lo necesitan.
 
 > **Nota sobre Maven:** En los comandos de esta guía usamos `./mvnw` (Maven Wrapper). Si empiezas desde una carpeta vacía y tienes Maven instalado globalmente, usa `mvn` o genera el wrapper con `mvn wrapper:wrapper -Dmaven=3.10.0`.
 
@@ -575,77 +575,32 @@ mkdir -p application/src/main/java/com/tienda/pedidos/application/{port/in,port/
 mkdir -p application/src/test/java/com/tienda/pedidos/application/{fake,service}
 ```
 
-### 3.1 Puertos de entrada (`application/port/in`)
+### 3.1 Puerto de entrada único (`application/port/in`)
 
-Archivo: `application/src/main/java/com/tienda/pedidos/application/port/in/CrearPedidoUseCase.java`
+Para mantener el ejemplo sencillo, `PedidosUseCases` reúne las seis operaciones de pedidos en una sola interfaz. El controlador HTTP y la tarea programada usan este mismo contrato, sin depender de la clase concreta del servicio.
 
-```java
-package com.tienda.pedidos.application.port.in;
-
-import com.tienda.pedidos.domain.model.Pedido;
-
-public interface CrearPedidoUseCase {
-
-    Pedido crear(String id, int totalSoles);
-}
-```
-
-Archivo: `application/src/main/java/com/tienda/pedidos/application/port/in/ConsultarPedidoUseCase.java`
+Archivo: `application/src/main/java/com/tienda/pedidos/application/port/in/PedidosUseCases.java`
 
 ```java
 package com.tienda.pedidos.application.port.in;
 
 import com.tienda.pedidos.domain.model.Pedido;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
-public interface ConsultarPedidoUseCase {
+public interface PedidosUseCases {
+
+    Pedido crear(String id, int totalSoles);
 
     Optional<Pedido> buscarPorId(String id);
 
     List<Pedido> listarTodos();
-}
-```
-
-Archivo: `application/src/main/java/com/tienda/pedidos/application/port/in/CancelarPedidoUseCase.java`
-
-```java
-package com.tienda.pedidos.application.port.in;
-
-import com.tienda.pedidos.domain.model.Pedido;
-
-import java.util.Optional;
-
-public interface CancelarPedidoUseCase {
 
     Optional<Pedido> cancelar(String id);
-}
-```
-
-Archivo: `application/src/main/java/com/tienda/pedidos/application/port/in/EntregarPedidoUseCase.java`
-
-```java
-package com.tienda.pedidos.application.port.in;
-
-import com.tienda.pedidos.domain.model.Pedido;
-
-import java.util.Optional;
-
-public interface EntregarPedidoUseCase {
 
     Optional<Pedido> entregar(String id);
-}
-```
-
-Archivo: `application/src/main/java/com/tienda/pedidos/application/port/in/ExpirarPedidosVencidosUseCase.java`
-
-```java
-package com.tienda.pedidos.application.port.in;
-
-import java.time.Instant;
-
-public interface ExpirarPedidosVencidosUseCase {
 
     int expirarAnterioresA(Instant fechaLimite);
 }
@@ -711,11 +666,7 @@ Archivo: `application/src/main/java/com/tienda/pedidos/application/service/Pedid
 ```java
 package com.tienda.pedidos.application.service;
 
-import com.tienda.pedidos.application.port.in.CancelarPedidoUseCase;
-import com.tienda.pedidos.application.port.in.ConsultarPedidoUseCase;
-import com.tienda.pedidos.application.port.in.CrearPedidoUseCase;
-import com.tienda.pedidos.application.port.in.EntregarPedidoUseCase;
-import com.tienda.pedidos.application.port.in.ExpirarPedidosVencidosUseCase;
+import com.tienda.pedidos.application.port.in.PedidosUseCases;
 import com.tienda.pedidos.application.port.out.NotificarEventoPedidoPort;
 import com.tienda.pedidos.application.port.out.PedidoRepositoryPort;
 import com.tienda.pedidos.application.port.out.ProcesarReembolsoPort;
@@ -728,12 +679,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-public class PedidoUseCaseService implements
-        CrearPedidoUseCase,
-        ConsultarPedidoUseCase,
-        CancelarPedidoUseCase,
-        EntregarPedidoUseCase,
-        ExpirarPedidosVencidosUseCase {
+public class PedidoUseCaseService implements PedidosUseCases {
 
     private final PedidoRepositoryPort pedidos;
     private final NotificarEventoPedidoPort notificador;
@@ -956,6 +902,7 @@ package com.tienda.pedidos.application.service;
 import com.tienda.pedidos.application.fake.NotificadorEnMemoria;
 import com.tienda.pedidos.application.fake.ReembolsoEnMemoria;
 import com.tienda.pedidos.application.fake.RepositorioPedidosEnMemoria;
+import com.tienda.pedidos.application.port.in.PedidosUseCases;
 import com.tienda.pedidos.domain.exception.PedidoDuplicadoException;
 import com.tienda.pedidos.domain.exception.PedidoNoCancelableException;
 import com.tienda.pedidos.domain.model.EstadoPedido;
@@ -978,7 +925,7 @@ class PedidoUseCaseServiceTest {
     private RepositorioPedidosEnMemoria repositorio;
     private NotificadorEnMemoria notificador;
     private ReembolsoEnMemoria reembolsos;
-    private PedidoUseCaseService service;
+    private PedidosUseCases service;
 
     @BeforeEach
     void setUp() {
@@ -1084,12 +1031,12 @@ class PedidoUseCaseServiceTest {
 
 ## Hito 4 · Implementar el módulo `infrastructure` (Spring Boot y adaptadores)
 
-**Qué enseña este paso:** Spring Boot, REST, `@Scheduled`, JPA/PostgreSQL, adaptador en memoria, eventos y Stripe/Culqi viven exclusivamente fuera del núcleo y se conectan mediante `@Configuration` y `@Bean`.
+**Qué enseña este paso:** Spring Boot, REST, `@Scheduled`, JPA/PostgreSQL, eventos y Stripe/Culqi simulados viven exclusivamente fuera del núcleo y se conectan mediante `@Configuration` y `@Bean`. PostgreSQL es la única persistencia de la aplicación; los dobles en memoria se usan solo en las pruebas unitarias del núcleo.
 
 Crea las carpetas:
 
 ```bash
-mkdir -p infrastructure/src/main/java/com/tienda/pedidos/infrastructure/{config,adapter/in/web,adapter/in/scheduler,adapter/out/persistence/memory,adapter/out/persistence/jpa,adapter/out/messaging,adapter/out/payment}
+mkdir -p infrastructure/src/main/java/com/tienda/pedidos/infrastructure/{config,adapter/in/web,adapter/in/scheduler,adapter/out/persistence/jpa,adapter/out/messaging,adapter/out/payment}
 mkdir -p infrastructure/src/main/resources
 mkdir -p infrastructure/src/test/java/com/tienda/pedidos/infrastructure/{adapter/in/web,adapter/out/persistence/jpa}
 ```
@@ -1120,16 +1067,17 @@ Archivo: `infrastructure/src/main/java/com/tienda/pedidos/infrastructure/config/
 ```java
 package com.tienda.pedidos.infrastructure.config;
 
+import com.tienda.pedidos.application.port.in.PedidosUseCases;
 import com.tienda.pedidos.application.port.out.NotificarEventoPedidoPort;
 import com.tienda.pedidos.application.port.out.PedidoRepositoryPort;
 import com.tienda.pedidos.application.port.out.ProcesarReembolsoPort;
 import com.tienda.pedidos.application.service.PedidoUseCaseService;
 import com.tienda.pedidos.domain.model.EstadoPedido;
 import com.tienda.pedidos.domain.model.Pedido;
+import com.tienda.pedidos.infrastructure.adapter.out.payment.StripeReembolsoAdapter;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -1143,7 +1091,12 @@ public class PedidoConfig {
     }
 
     @Bean
-    public PedidoUseCaseService pedidoUseCaseService(
+    public ProcesarReembolsoPort procesarReembolsoPort() {
+        return new StripeReembolsoAdapter();
+    }
+
+    @Bean
+    public PedidosUseCases pedidoUseCaseService(
             PedidoRepositoryPort pedidoRepositoryPort,
             NotificarEventoPedidoPort notificarEventoPedidoPort,
             ProcesarReembolsoPort procesarReembolsoPort,
@@ -1158,7 +1111,6 @@ public class PedidoConfig {
     }
 
     @Bean
-    @Profile("inmemory")
     public CommandLineRunner seedDemoPedidos(PedidoRepositoryPort pedidos, Clock clock) {
         return args -> {
             Instant ahora = Instant.now(clock);
@@ -1226,10 +1178,7 @@ Archivo: `infrastructure/src/main/java/com/tienda/pedidos/infrastructure/adapter
 ```java
 package com.tienda.pedidos.infrastructure.adapter.in.web;
 
-import com.tienda.pedidos.application.port.in.CancelarPedidoUseCase;
-import com.tienda.pedidos.application.port.in.ConsultarPedidoUseCase;
-import com.tienda.pedidos.application.port.in.CrearPedidoUseCase;
-import com.tienda.pedidos.application.port.in.EntregarPedidoUseCase;
+import com.tienda.pedidos.application.port.in.PedidosUseCases;
 import com.tienda.pedidos.domain.exception.PedidoInvalidoException;
 import com.tienda.pedidos.domain.model.Pedido;
 import org.springframework.http.HttpStatus;
@@ -1248,21 +1197,10 @@ import java.util.List;
 @RequestMapping("/api/v1/pedidos")
 public class PedidoController {
 
-    private final CrearPedidoUseCase crearPedido;
-    private final ConsultarPedidoUseCase consultarPedido;
-    private final CancelarPedidoUseCase cancelarPedido;
-    private final EntregarPedidoUseCase entregarPedido;
+    private final PedidosUseCases pedidosUseCases;
 
-    public PedidoController(
-            CrearPedidoUseCase crearPedido,
-            ConsultarPedidoUseCase consultarPedido,
-            CancelarPedidoUseCase cancelarPedido,
-            EntregarPedidoUseCase entregarPedido
-    ) {
-        this.crearPedido = crearPedido;
-        this.consultarPedido = consultarPedido;
-        this.cancelarPedido = cancelarPedido;
-        this.entregarPedido = entregarPedido;
+    public PedidoController(PedidosUseCases pedidosUseCases) {
+        this.pedidosUseCases = pedidosUseCases;
     }
 
     @PostMapping
@@ -1270,13 +1208,13 @@ public class PedidoController {
         if (request == null || request.totalSoles() == null) {
             throw new PedidoInvalidoException("Los campos id y totalSoles son obligatorios");
         }
-        Pedido creado = crearPedido.crear(request.id(), request.totalSoles());
+        Pedido creado = pedidosUseCases.crear(request.id(), request.totalSoles());
         return ResponseEntity.status(HttpStatus.CREATED).body(PedidoResponse.from(creado));
     }
 
     @GetMapping
     public ResponseEntity<List<PedidoResponse>> listarTodos() {
-        List<PedidoResponse> respuesta = consultarPedido.listarTodos().stream()
+        List<PedidoResponse> respuesta = pedidosUseCases.listarTodos().stream()
                 .map(PedidoResponse::from)
                 .toList();
         return ResponseEntity.ok(respuesta);
@@ -1284,21 +1222,21 @@ public class PedidoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<?> buscarPorId(@PathVariable("id") String id) {
-        return consultarPedido.buscarPorId(id)
+        return pedidosUseCases.buscarPorId(id)
                 .<ResponseEntity<?>>map(p -> ResponseEntity.ok(PedidoResponse.from(p)))
                 .orElseGet(() -> notFound(id));
     }
 
     @PatchMapping("/{id}/cancelar")
     public ResponseEntity<?> cancelar(@PathVariable("id") String id) {
-        return cancelarPedido.cancelar(id)
+        return pedidosUseCases.cancelar(id)
                 .<ResponseEntity<?>>map(p -> ResponseEntity.ok(PedidoResponse.from(p)))
                 .orElseGet(() -> notFound(id));
     }
 
     @PatchMapping("/{id}/entregar")
     public ResponseEntity<?> entregar(@PathVariable("id") String id) {
-        return entregarPedido.entregar(id)
+        return pedidosUseCases.entregar(id)
                 .<ResponseEntity<?>>map(p -> ResponseEntity.ok(PedidoResponse.from(p)))
                 .orElseGet(() -> notFound(id));
     }
@@ -1350,7 +1288,7 @@ Archivo: `infrastructure/src/main/java/com/tienda/pedidos/infrastructure/adapter
 ```java
 package com.tienda.pedidos.infrastructure.adapter.in.scheduler;
 
-import com.tienda.pedidos.application.port.in.ExpirarPedidosVencidosUseCase;
+import com.tienda.pedidos.application.port.in.PedidosUseCases;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -1366,16 +1304,16 @@ public class PedidosExpiradosJob {
 
     private static final Logger log = LoggerFactory.getLogger(PedidosExpiradosJob.class);
 
-    private final ExpirarPedidosVencidosUseCase expirarPedidos;
+    private final PedidosUseCases pedidosUseCases;
     private final Clock clock;
     private final long horasExpiracion;
 
     public PedidosExpiradosJob(
-            ExpirarPedidosVencidosUseCase expirarPedidos,
+            PedidosUseCases pedidosUseCases,
             Clock clock,
             @Value("${pedidos.expiracion.horas:24}") long horasExpiracion
     ) {
-        this.expirarPedidos = expirarPedidos;
+        this.pedidosUseCases = pedidosUseCases;
         this.clock = clock;
         this.horasExpiracion = horasExpiracion;
     }
@@ -1383,7 +1321,7 @@ public class PedidosExpiradosJob {
     @Scheduled(cron = "${pedidos.scheduler.cron:0 */30 * * * *}")
     public void ejecutar() {
         Instant limite = Instant.now(clock).minus(Duration.ofHours(horasExpiracion));
-        int expirados = expirarPedidos.expirarAnterioresA(limite);
+        int expirados = pedidosUseCases.expirarAnterioresA(limite);
         if (expirados > 0) {
             log.info("[SCHEDULER] Se expiraron {} pedido(s) anteriores a {}", expirados, limite);
         }
@@ -1391,76 +1329,7 @@ public class PedidosExpiradosJob {
 }
 ```
 
-### 4.3 Adaptadores de salida (`memory`, `jpa`, `messaging` y `payment`)
-
-Archivo: `infrastructure/src/main/java/com/tienda/pedidos/infrastructure/adapter/out/persistence/memory/PedidoInMemoryAdapter.java`
-
-```java
-package com.tienda.pedidos.infrastructure.adapter.out.persistence.memory;
-
-import com.tienda.pedidos.application.port.out.PedidoRepositoryPort;
-import com.tienda.pedidos.domain.model.EstadoPedido;
-import com.tienda.pedidos.domain.model.Pedido;
-import org.springframework.context.annotation.Profile;
-import org.springframework.stereotype.Repository;
-
-import java.time.Instant;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-
-@Repository
-@Profile("inmemory")
-public class PedidoInMemoryAdapter implements PedidoRepositoryPort {
-
-    private final Map<String, Pedido> almacenamiento = new ConcurrentHashMap<>();
-
-    @Override
-    public Optional<Pedido> buscarPorId(String id) {
-        return Optional.ofNullable(almacenamiento.get(id)).map(this::copiar);
-    }
-
-    @Override
-    public List<Pedido> listarTodos() {
-        return almacenamiento.values().stream()
-                .sorted(Comparator.comparing(Pedido::id))
-                .map(this::copiar)
-                .toList();
-    }
-
-    @Override
-    public List<Pedido> buscarEnPreparacionAnterioresA(Instant fechaLimite) {
-        return almacenamiento.values().stream()
-                .filter(p -> p.estado() == EstadoPedido.EN_PREPARACION && p.creadoEn().isBefore(fechaLimite))
-                .map(this::copiar)
-                .toList();
-    }
-
-    @Override
-    public boolean existePorId(String id) {
-        return almacenamiento.containsKey(id);
-    }
-
-    @Override
-    public Pedido guardar(Pedido pedido) {
-        Pedido copia = copiar(pedido);
-        almacenamiento.put(copia.id(), copia);
-        return copiar(copia);
-    }
-
-    private Pedido copiar(Pedido original) {
-        return Pedido.reconstituir(
-                original.id(),
-                original.totalSoles(),
-                original.estado(),
-                original.creadoEn(),
-                original.reembolsado()
-        );
-    }
-}
-```
+### 4.3 Adaptadores de salida (`jpa`, `messaging` y `payment`)
 
 Archivo: `infrastructure/src/main/java/com/tienda/pedidos/infrastructure/adapter/out/persistence/jpa/PedidoEntity.java`
 
@@ -1580,7 +1449,6 @@ package com.tienda.pedidos.infrastructure.adapter.out.persistence.jpa;
 import com.tienda.pedidos.application.port.out.PedidoRepositoryPort;
 import com.tienda.pedidos.domain.model.EstadoPedido;
 import com.tienda.pedidos.domain.model.Pedido;
-import org.springframework.context.annotation.Profile;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
@@ -1589,7 +1457,6 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-@Profile("postgres")
 public class PedidoJpaAdapter implements PedidoRepositoryPort {
 
     private final SpringDataPedidoRepository jpaRepository;
@@ -1674,11 +1541,7 @@ package com.tienda.pedidos.infrastructure.adapter.out.payment;
 import com.tienda.pedidos.application.port.out.ProcesarReembolsoPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.context.annotation.Profile;
-import org.springframework.stereotype.Component;
 
-@Component
-@Profile("!culqi")
 public class StripeReembolsoAdapter implements ProcesarReembolsoPort {
 
     private static final Logger log = LoggerFactory.getLogger(StripeReembolsoAdapter.class);
@@ -1698,11 +1561,7 @@ package com.tienda.pedidos.infrastructure.adapter.out.payment;
 import com.tienda.pedidos.application.port.out.ProcesarReembolsoPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.context.annotation.Profile;
-import org.springframework.stereotype.Component;
 
-@Component
-@Profile("culqi")
 public class CulqiReembolsoAdapter implements ProcesarReembolsoPort {
 
     private static final Logger log = LoggerFactory.getLogger(CulqiReembolsoAdapter.class);
@@ -1714,7 +1573,7 @@ public class CulqiReembolsoAdapter implements ProcesarReembolsoPort {
 }
 ```
 
-### 4.4 Archivos de propiedades y `docker-compose.yml` opcional
+### 4.4 Configuración única y PostgreSQL
 
 Archivo: `infrastructure/src/main/resources/application.properties`
 
@@ -1722,54 +1581,30 @@ Archivo: `infrastructure/src/main/resources/application.properties`
 spring.application.name=pedidos-hexagonal
 server.port=8080
 
-spring.profiles.default=inmemory
-
-pedidos.expiracion.horas=24
-pedidos.scheduler.cron=0 */30 * * * *
-```
-
-Archivo: `infrastructure/src/main/resources/application-inmemory.properties`
-
-```properties
-spring.autoconfigure.exclude=\
-  org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,\
-  org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration,\
-  org.springframework.boot.data.jpa.autoconfigure.JpaRepositoriesAutoConfiguration
-```
-
-Archivo: `infrastructure/src/main/resources/application-postgres.properties`
-
-```properties
-# Ajusta credenciales con variables de entorno en vez de guardar contraseñas reales en Git.
+# PostgreSQL: valores de desarrollo local, reemplazables con variables de entorno.
 spring.datasource.url=${POSTGRES_URL:jdbc:postgresql://localhost:5432/pedidos}
 spring.datasource.username=${POSTGRES_USER:postgres}
-spring.datasource.password=${POSTGRES_PASSWORD:postgres}
+spring.datasource.password=${POSTGRES_PASSWORD:admin}
 
 # Opción didáctica para entorno local; en producción usa migraciones (Flyway/Liquibase).
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
+
+# Regla de expiración usada por el adaptador de entrada @Scheduled
+pedidos.expiracion.horas=24
+pedidos.scheduler.cron=0 */30 * * * *
 ```
 
-Archivo: `docker-compose.yml` *(opcional, solo para el perfil `postgres`)*
+Inicia PostgreSQL 16 y crea la base de datos una sola vez si todavía no existe:
 
-```yaml
-services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: pedidos-hexagonal-postgres
-    environment:
-      POSTGRES_DB: pedidos
-      POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d pedidos"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
+```bash
+psql -h localhost -U postgres -d postgres -c "CREATE DATABASE pedidos;"
 ```
+
+La aplicación usa `localhost:5432/pedidos` con usuario `postgres` y contraseña `admin` (solo para desarrollo local). Si tu instalación usa otros valores, configura `POSTGRES_URL`, `POSTGRES_USER` y `POSTGRES_PASSWORD` antes de arrancarla. Todos los ajustes están en `application.properties`; no necesitas argumentos adicionales en IntelliJ IDEA.
+
+Al arrancar, `seedDemoPedidos` crea `ORD-101` y `ORD-102` en PostgreSQL solo si todavía no existen.
 
 ### 4.5 Pruebas del módulo `infrastructure`
 
@@ -1818,8 +1653,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -1829,7 +1664,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@ActiveProfiles({"inmemory", "culqi"})
+@Transactional
 class PedidoControllerIntegrationTest {
 
     @Autowired
@@ -1888,6 +1723,8 @@ class PedidoControllerIntegrationTest {
 
 ### Checkpoint 3
 
+Verifica que PostgreSQL esté iniciado y que exista la base `pedidos`. Las pruebas HTTP usan la configuración de `application.properties` y `@Transactional` para revertir sus cambios al finalizar cada prueba. Los pedidos de demostración creados durante el arranque permanecen en la base.
+
 ```bash
 ./mvnw test
 ```
@@ -1911,9 +1748,7 @@ Archivo: `scripts/check_api.sh`
 #   - La aplicación empaquetada y en ejecución:
 #       ./mvnw package -DskipTests
 #       java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar
-#     Ejemplos con otros perfiles:
-#       java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar --spring.profiles.active=inmemory,culqi
-#       java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar --spring.profiles.active=postgres
+#   - PostgreSQL iniciado y la base de datos pedidos creada.
 #
 # Uso:
 #   ./scripts/check_api.sh
@@ -2010,7 +1845,7 @@ chmod +x scripts/check_api.sh
 
 ### 5.2 Empaquetar, arrancar y probar en vivo
 
-Terminal 1 (perfil por defecto `inmemory` + Stripe):
+Terminal 1 (PostgreSQL iniciado y reembolsos simulados):
 
 ```bash
 ./mvnw package -DskipTests
@@ -2027,23 +1862,19 @@ Terminal 2:
 
 ### 5.3 Demostración en clase: cambiar adaptadores sin tocar el núcleo
 
-1. **Cambiar de Stripe a Culqi:** detén la app (`Ctrl+C`) y vuelve a arrancar con:
-   ```bash
-   java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar --spring.profiles.active=inmemory,culqi
+1. **Cambiar el reembolso simulado de Stripe a Culqi:** en `PedidoConfig`, importa `CulqiReembolsoAdapter` en lugar de `StripeReembolsoAdapter` y cambia el método `procesarReembolsoPort` a:
+   ```java
+   @Bean
+   public ProcesarReembolsoPort procesarReembolsoPort() {
+       return new CulqiReembolsoAdapter();
+   }
    ```
-   Ejecuta `./scripts/check_api.sh` y comprueba en los logs `[CULQI] Reembolso simulado aprobado...`.
+   Ambos adaptadores son simulados: no llaman a una API ni mueven dinero. Detén la app, vuelve a empaquetar con `./mvnw package -DskipTests` y arráncala con el mismo comando `java -jar`. Ejecuta `./scripts/check_api.sh` y comprueba el log `[CULQI] Reembolso simulado aprobado...`. Solo cambiaste el cableado de infraestructura, no el núcleo. Devuelve el método a Stripe al terminar la demostración.
 
-2. **Cambiar de memoria a PostgreSQL (JPA):**
+2. **Comprobar la persistencia:** crea un pedido, reinicia la aplicación y consúltalo por su ID. Los registros permanecen en PostgreSQL. Si tu servidor escucha en otro puerto (por ejemplo `5433`), ajusta `POSTGRES_URL`:
    ```bash
-   docker compose up -d
-   java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar --spring.profiles.active=postgres
+   POSTGRES_URL=jdbc:postgresql://localhost:5433/pedidos java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar
    ```
-   Si ya tienes un PostgreSQL local usando el puerto `5432`, levanta el contenedor en otro puerto (por ejemplo `5433`):
-   ```bash
-   POSTGRES_PORT=5433 docker compose up -d
-   POSTGRES_URL=jdbc:postgresql://localhost:5433/pedidos java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar --spring.profiles.active=postgres
-   ```
-   Ejecuta `./scripts/check_api.sh` en otra terminal; los registros ahora persisten en la tabla `pedidos` de PostgreSQL.
 
 3. **Probar el límite físico de Maven:** intenta añadir temporalmente `import org.springframework.stereotype.Service;` dentro de `domain/.../Pedido.java` o `application/.../PedidoUseCaseService.java` y ejecuta `./mvnw compile`. Maven fallará de inmediato porque esos submódulos no tienen Spring en su classpath. **Recuerda eliminar ese `import` temporal al terminar la prueba.**
 
@@ -2054,14 +1885,10 @@ Terminal 2:
 | Síntoma | Causa probable | Solución |
 | --- | --- | --- |
 | `Could not find artifact com.tienda:application:jar` al usar `spring-boot:run` | En proyectos multimódulo, `spring-boot:run` en un submódulo necesita artefactos hermanos construidos | Ejecuta `./mvnw package -DskipTests` y luego `java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar` (o `./mvnw install -DskipTests` antes de `./mvnw -pl infrastructure spring-boot:run`). |
-| `Failed to configure a DataSource` o falta de `PedidoRepositoryPort` | Se pasó `--spring.profiles.active=culqi` solo (desactivando el perfil por defecto `inmemory`) | Combina siempre un perfil de persistencia: `--spring.profiles.active=inmemory,culqi` o `--spring.profiles.active=postgres,culqi`. |
-| `Bind for 0.0.0.0:5432 failed` al ejecutar `docker compose up -d` | Ya existe un PostgreSQL local usando el puerto `5432` | Usa `POSTGRES_PORT=5433 docker compose up -d` y pasa `POSTGRES_URL=jdbc:postgresql://localhost:5433/pedidos`. |
 | `Port 8080 was already in use` | Otra aplicación Spring Boot sigue abierta | Cierra el proceso anterior o arranca con `--server.port=8081` y ejecuta `./scripts/check_api.sh http://localhost:8081`. |
-| `Connection refused` con perfil `postgres` | PostgreSQL no está levantado en el puerto configurado | Ejecuta `docker compose up -d` (o inicia tu PostgreSQL local con la base `pedidos`). |
+| `Connection refused` | PostgreSQL no está iniciado en el puerto configurado | Inicia PostgreSQL y comprueba el host y puerto de `POSTGRES_URL`. |
+| `database "pedidos" does not exist` | Falta crear la base de datos | Ejecuta `psql -h localhost -U postgres -d postgres -c "CREATE DATABASE pedidos;"` ajustando host, puerto y usuario a tu instalación. |
 
-## Limpieza final
+## Detener la aplicación
 
-```bash
-# Si iniciaste PostgreSQL con Docker Compose:
-docker compose down -v
-```
+Presiona `Ctrl+C` en la terminal donde ejecutaste la API. Los datos permanecen en PostgreSQL.

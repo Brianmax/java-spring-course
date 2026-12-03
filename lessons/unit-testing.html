@@ -83,6 +83,10 @@ body {
   margin-inline: auto;
 }
 .slide-header { flex: 0 0 auto; }
+.academic-header { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; min-width: 0; text-align: left; }
+.academic-header .eyebrow { margin: 0; line-height: 1.3; }
+.slide .academic-header h1, .slide .academic-header h2 { max-width: 100%; font-size: clamp(2rem, 3vw, 3rem); font-weight: 800; line-height: 1.12; overflow-wrap: anywhere; }
+.academic-header .slide-subtitle { margin: 0; max-width: 80ch; color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.4; }
 
 .eyebrow {
   color: var(--highlight);
@@ -579,9 +583,9 @@ a:focus-visible,
 
 <!-- SLIDE 1 -->
 <section class="slide is-active" data-title="El cupón de Ana">
-  <header class="slide-header">
-    <div class="eyebrow">TECSUP · CURSO DE JAVA · PRUEBAS UNITARIAS</div>
-    <h1>Ana aplica un cupón a su pedido</h1>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">DESCUENTO DE UNA COMPRA</div>
+    <h1>El cupón de Ana</h1><p class="slide-subtitle">El cálculo de ORD-205 tiene un resultado comprobable: S/ 40 de descuento y S/ 160 por pagar.</p>
   </header>
   <div class="body split">
     <div class="stack">
@@ -608,10 +612,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 2 -->
-<section class="slide" data-title="Punto de partida: TICKET-14 ya funciona" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Punto de partida · lo que ya sabemos hacer</div>
-    <h2>TICKET-14 ya funciona y lo comprobaste a mano</h2>
+<section class="slide" data-title="Comportamiento actual de TICKET-14" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">VERIFICACIÓN MANUAL · POSTMAN</div>
+    <h2>Comportamiento actual de TICKET-14</h2><p class="slide-subtitle">La prueba manual confirma el resultado de Ana y sirve para explorar un endpoint nuevo.</p>
   </header>
   <div class="body">
     <p class="lead">Implementaste <strong>TICKET-14</strong> (regla del cupón <strong>DESC20</strong>: 20%, mínimo desde S/ 100 inclusive y tope S/ 50). Para confirmar que funciona, levantaste la aplicación y probaste el pedido de Ana.</p>
@@ -646,10 +650,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 3 -->
-<section class="slide" data-title="Presión real: Diego implementa TICKET-28" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Necesidad concreta · un cambio legítimo en equipo</div>
-    <h2>Diego cumple TICKET-28… y rompe TICKET-14 sin saberlo</h2>
+<section class="slide" data-title="Interacción entre TICKET-28 y TICKET-14" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">REGRESIÓN · CAMBIO COLABORATIVO</div>
+    <h2>Interacción entre TICKET-28 y TICKET-14</h2><p class="slide-subtitle">El cambio a subtotal &gt; 100 cumple el nuevo ticket, pero altera el límite inclusivo anterior.</p>
   </header>
   <div class="body split align-start">
     <div class="stack">
@@ -702,10 +706,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 4 -->
-<section class="slide" data-title="¿Qué es una prueba unitaria?" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">La idea antes de la sintaxis</div>
-    <h2>Una prueba unitaria convierte criterios de aceptación en código ejecutable</h2>
+<section class="slide" data-title="Prueba unitaria y regresión" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">FUNDAMENTOS DE PRUEBAS</div>
+    <h2>Prueba unitaria y regresión</h2><p class="slide-subtitle">Una unidad aislada verifica automáticamente un comportamiento esperado.</p>
   </header>
   <div class="body">
     <p class="lead">Cuando un cambio nuevo rompe un comportamiento que antes funcionaba, ocurre una <strong>regresión</strong>. Una <strong>prueba unitaria</strong> verifica <strong>una sola unidad de comportamiento</strong> de forma aislada, automática y rápida.</p>
@@ -769,10 +773,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 5 -->
-<section class="slide" data-title="Ruta de la lección" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">TECSUP · JAVA FULL STACK G19</div>
-    <h2>Cómo construiremos pruebas unitarias confiables</h2>
+<section class="slide" data-title="Construcción de una suite unitaria" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">SECUENCIA DE APRENDIZAJE</div>
+    <h2>Construcción de una suite unitaria</h2><p class="slide-subtitle">El recorrido va de la estructura AAA a Mockito y al criterio de integración.</p>
   </header>
   <div class="body">
     <p class="lead">Ya conoces POO (interfaces, excepciones, una primera vista de JUnit), Spring Boot y Arquitectura Hexagonal. Recorreremos cuatro pasos con los pedidos <strong>ORD-205</strong> a <strong>ORD-208</strong>:</p>
@@ -804,10 +808,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 6 -->
-<section class="slide" data-title="Anatomía AAA: Arrange, Act, Assert" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 1 · estructura mental antes del código</div>
-    <h2>Toda prueba clara sigue tres pasos: Arrange, Act, Assert</h2>
+<section class="slide" data-title="Arrange, Act, Assert" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PATRÓN AAA · ESTRUCTURA</div>
+    <h2>Arrange, Act, Assert</h2><p class="slide-subtitle">Preparar el escenario, ejecutar una acción y comprobar el resultado esperado.</p>
   </header>
   <div class="body">
     <p class="lead">Antes de memorizar anotaciones, ordena siempre cada prueba en tres bloques visibles sobre el pedido <strong>ORD-205</strong>:</p>
@@ -845,10 +849,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 7 -->
-<section class="slide" data-title="Primera prueba con JUnit Jupiter" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 1 · biblioteca de pruebas JUnit Jupiter</div>
-    <h2>De AAA a código ejecutable con <code>@Test</code> y <code>assertEquals</code></h2>
+<section class="slide" data-title="@Test y assertEquals" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">JUNIT JUPITER · PRIMER TEST</div>
+    <h2><code>@Test</code> y <code>assertEquals</code></h2><p class="slide-subtitle">El patrón AAA se expresa en una prueba que compara el descuento calculado con el esperado.</p>
   </header>
   <div class="body split wide-left align-start">
     <div>
@@ -893,10 +897,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 8 -->
-<section class="slide" data-title="Aserciones clave y pruebas de excepciones" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 2 · tope máximo y reglas de rechazo</div>
-    <h2>Verificar tope (<code>ORD-206</code>) y excepciones (<code>ORD-208</code>)</h2>
+<section class="slide" data-title="Tope de descuento y rechazo" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">ASERCIONES · LÍMITES Y EXCEPCIONES</div>
+    <h2>Tope de descuento y rechazo</h2><p class="slide-subtitle">ORD-206 comprueba el máximo; ORD-208 verifica el error por subtotal bajo.</p>
   </header>
   <div class="body split wide-left align-start">
     <div>
@@ -941,10 +945,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 9 -->
-<section class="slide" data-title="Valores límite y pruebas parametrizadas" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 2 · atrapar la regresión de TICKET-28</div>
-    <h2>Valores límite y <code>@ParameterizedTest</code> blindan <code>ORD-207</code></h2>
+<section class="slide" data-title="La frontera de TICKET-14" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">VALORES LÍMITE · PRUEBAS PARAMETRIZADAS</div>
+    <h2>La frontera de TICKET-14</h2><p class="slide-subtitle">Probar 100 inclusive detecta la regresión que afecta al pedido ORD-207.</p>
   </header>
   <div class="body">
     <svg class="svg-desktop" viewBox="0 0 980 120" role="img" aria-labelledby="s9-t s9-d">
@@ -1024,10 +1028,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 10 -->
-<section class="slide" data-title="Aislamiento y ciclo de vida en JUnit" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 2 · pruebas independientes del orden</div>
-    <h2>JUnit aísla cada prueba con <code>@BeforeEach</code></h2>
+<section class="slide" data-title="Preparación independiente con @BeforeEach" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">JUNIT · CICLO DE VIDA</div>
+    <h2>Preparación independiente con <code>@BeforeEach</code></h2><p class="slide-subtitle">Cada prueba obtiene un escenario limpio y no depende del orden de ejecución.</p>
   </header>
   <div class="body">
     <p class="lead">Por defecto, JUnit crea una <strong>instancia nueva</strong> de la clase de prueba por cada método <code>@Test</code> y ejecuta <code>@BeforeEach</code> antes de cada caso para evitar contaminación entre pruebas.</p>
@@ -1084,10 +1088,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 11 -->
-<section class="slide" data-title="Transición: cuando el servicio tiene colaboradores" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 3 · de una regla pura a un servicio real</div>
-    <h2>¿Qué pasa cuando <code>AplicarCuponService</code> usa BD y correo?</h2>
+<section class="slide" data-title="AplicarCuponService y sus dependencias" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">SERVICIOS Y COLABORADORES</div>
+    <h2><code>AplicarCuponService</code> y sus dependencias</h2><p class="slide-subtitle">Al coordinar repositorios y notificaciones, el servicio necesita dobles para probarse aislado.</p>
   </header>
   <div class="body">
     <p class="lead">Hasta ahora probamos <code>CalculadoraDescuento</code>, que no tiene dependencias externas. En nuestro backend Spring Boot, el servicio <strong><code>AplicarCuponService</code></strong> coordina varios colaboradores para atender <strong>ORD-205</strong>:</p>
@@ -1160,10 +1164,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 12 -->
-<section class="slide" data-title="Dobles de prueba: Stub, Fake y Mock" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 3 · conceptos antes de Mockito</div>
-    <h2>Tres tipos de dobles de prueba: Stub, Fake y Mock</h2>
+<section class="slide" data-title="Stub, Fake y Mock" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">DOBLES DE PRUEBA</div>
+    <h2>Stub, Fake y Mock</h2><p class="slide-subtitle">Los dobles sustituyen colaboradores reales con distintos niveles de comportamiento y verificación.</p>
   </header>
   <div class="body">
     <p class="lead">Para aislar las fronteras externas de <code>AplicarCuponService</code>, reemplazamos sus contratos por <strong>dobles de prueba</strong> (objetos de sustitución). Cada tipo cumple un papel distinto:</p>
@@ -1193,10 +1197,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 13 -->
-<section class="slide" data-title="Mockito: @ExtendWith y @Mock" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 3 · biblioteca Mockito con JUnit Jupiter</div>
-    <h2>Preparar dobles sin clases manuales con Mockito</h2>
+<section class="slide" data-title="Creación de dobles con anotaciones" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">MOCKITO · CONFIGURACIÓN</div>
+    <h2>Creación de dobles con anotaciones</h2><p class="slide-subtitle"><code>@Mock</code> y <code>@ExtendWith</code> integran Mockito con JUnit Jupiter.</p>
   </header>
   <div class="body split wide-left align-start">
     <div>
@@ -1241,10 +1245,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 14 -->
-<section class="slide" data-title="Controlar entradas: when y thenReturn / thenThrow" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 3 · programar respuestas del colaborador</div>
-    <h2>Controlar entradas con <code>when(...).thenReturn(...)</code> y <code>thenThrow(...)</code></h2>
+<section class="slide" data-title="Las respuestas de los colaboradores" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">MOCKITO · RESPUESTAS</div>
+    <h2>Las respuestas de los colaboradores</h2><p class="slide-subtitle"><code>when</code> configura resultados normales y excepciones para una llamada.</p>
   </header>
   <div class="body split wide-left align-start">
     <div>
@@ -1286,10 +1290,10 @@ a:focus-visible,
 </section>
 
 <!-- SLIDE 15 -->
-<section class="slide" data-title="Verificar efectos: verify, never y ArgumentCaptor" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 3 · efectos observables y ausencia de llamadas</div>
-    <h2>Comprobar guardado y aviso con <code>verify</code>, <code>never()</code> y <code>ArgumentCaptor</code></h2>
+<section class="slide" data-title="La verificación de interacciones" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">MOCKITO · VERIFICACIÓN</div>
+    <h2>La verificación de interacciones</h2><p class="slide-subtitle"><code>verify</code>, <code>never</code> y <code>ArgumentCaptor</code> verifican efectos y datos enviados.</p>
   </header>
   <div class="body split wide-left align-start">
     <div>
@@ -1326,10 +1330,10 @@ assertThrows(<span class="tok-type">CuponInvalidoException</span>.<span class="t
 </section>
 
 <!-- SLIDE 16 -->
-<section class="slide" data-title="Error común 1: sobre-mockear" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 4 · error común con Mockito</div>
-    <h2>Sobre-mockear prueba el mock en lugar de tu lógica</h2>
+<section class="slide" data-title="Pruebas centradas en comportamiento" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">CRITERIO · SOBRE-MOCKEAR</div>
+    <h2>Pruebas centradas en comportamiento</h2><p class="slide-subtitle">Mockear detalles internos puede hacer que el test valide la configuración, no la lógica real.</p>
   </header>
   <div class="body">
     <p class="lead">Un riesgo frecuente al aprender Mockito es mockear <strong>demasiado</strong> y verificar cada paso interno en lugar de comprobar el resultado observable.</p>
@@ -1360,10 +1364,10 @@ verify(calcMock).calcularDescuento(<span class="tok-number">200</span>, desc20);
 </section>
 
 <!-- SLIDE 17 -->
-<section class="slide" data-title="Fake en memoria frente a Mock con Mockito" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 4 · criterio de diseño</div>
-    <h2>Fake en memoria frente a Mockito: cuándo conviene cada uno</h2>
+<section class="slide" data-title="Dobles en memoria o Mockito" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">FAKE Y MOCK · ELECCIÓN</div>
+    <h2>Dobles en memoria o Mockito</h2><p class="slide-subtitle">La elección depende de si conviene probar comportamiento o interacciones concretas.</p>
   </header>
   <div class="body">
     <p class="lead">En Arquitectura Hexagonal probamos servicios con un <strong>fake en memoria</strong> (<code>Map</code>); hoy vimos <strong>Mockito</strong>. No compiten como «bueno vs. malo»: cada herramienta resuelve mejor distintos casos.</p>
@@ -1402,10 +1406,10 @@ verify(calcMock).calcularDescuento(<span class="tok-number">200</span>, desc20);
 </section>
 
 <!-- SLIDE 18 -->
-<section class="slide" data-title="Error común 2: 100% de cobertura no garantiza calidad" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 4 · el mito de la cobertura</div>
-    <h2>100% de cobertura de líneas no detecta un borde faltante</h2>
+<section class="slide" data-title="La cobertura y la calidad de las pruebas" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">COBERTURA · LÍMITES DE LA MÉTRICA</div>
+    <h2>La cobertura y la calidad de las pruebas</h2><p class="slide-subtitle">Ejecutar todas las líneas no asegura que se comprueben los límites relevantes.</p>
   </header>
   <div class="body split align-start">
     <div class="stack">
@@ -1438,10 +1442,10 @@ verify(calcMock).calcularDescuento(<span class="tok-number">200</span>, desc20);
 </section>
 
 <!-- SLIDE 19 -->
-<section class="slide" data-title="Frontera real: unitarias frente a integración en Spring Boot" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Bloque 4 · alcance honesto en Spring Boot</div>
-    <h2>Lo que las pruebas unitarias cubren y lo que exige integración</h2>
+<section class="slide" data-title="Alcance de cada nivel de prueba" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PRUEBAS UNITARIAS E INTEGRACIÓN</div>
+    <h2>Alcance de cada nivel de prueba</h2><p class="slide-subtitle">La lógica aislada y la infraestructura real requieren verificaciones complementarias.</p>
   </header>
   <div class="body">
     <p class="lead">Mockito y los fakes confirman tus reglas y coordinación en milisegundos, pero <strong>no demuestran</strong> que una consulta SQL, un mapeo JPA o una ruta HTTP funcionen de verdad.</p>
@@ -1484,10 +1488,10 @@ verify(calcMock).calcularDescuento(<span class="tok-number">200</span>, desc20);
 </section>
 
 <!-- SLIDE 20 -->
-<section class="slide" data-title="Resumen: del cupón de Ana a una suite confiable" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Resumen · volver a TICKET-14 y TICKET-28</div>
-    <h2>Cuatro hábitos para que ningún ticket rompa el trabajo anterior</h2>
+<section class="slide" data-title="Hábitos para prevenir regresiones" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">SÍNTESIS · CALIDAD DE PRUEBAS</div>
+    <h2>Hábitos para prevenir regresiones</h2><p class="slide-subtitle">Las pruebas convierten los límites de TICKET-14 en protección frente a cambios futuros.</p>
   </header>
   <div class="body">
     <div class="quad">
@@ -1518,10 +1522,10 @@ verify(calcMock).calcularDescuento(<span class="tok-number">200</span>, desc20);
 </section>
 
 <!-- SLIDE 21 -->
-<section class="slide" data-title="Práctica: suite unitaria para AplicarCuponService" hidden>
-  <header class="slide-header">
-    <div class="eyebrow">Práctica guiada · sin solución completa</div>
-    <h2>Construye la suite unitaria que proteja TICKET-14</h2>
+<section class="slide" data-title="Suite unitaria para TICKET-14" hidden>
+  <header class="slide-header academic-header">
+    <div class="eyebrow">PRÁCTICA · JUNIT Y MOCKITO</div>
+    <h2>Suite unitaria para TICKET-14</h2><p class="slide-subtitle">Diseña pruebas que protejan el comportamiento del servicio y sus colaboradores.</p>
   </header>
   <div class="body">
     <div class="exercise">

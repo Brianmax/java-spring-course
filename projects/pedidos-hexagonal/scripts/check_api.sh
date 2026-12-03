@@ -6,9 +6,7 @@
 #   - La aplicación empaquetada y en ejecución:
 #       ./mvnw package -DskipTests
 #       java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar
-#     Ejemplos con otros perfiles:
-#       java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar --spring.profiles.active=inmemory,culqi
-#       java -jar infrastructure/target/infrastructure-1.0.0-SNAPSHOT.jar --spring.profiles.active=postgres
+#   - PostgreSQL iniciado y la base de datos pedidos creada.
 #
 # Uso:
 #   ./scripts/check_api.sh
