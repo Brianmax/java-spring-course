@@ -10,7 +10,7 @@ from package_projects import ROOT, PROJECTS, artifacts, has_sources, maven_artif
 
 OUTPUT = ROOT / "_site"
 PUBLIC_DIRS = {"assets", "lessons", "exercises", "projects", "spring-introduccion"}
-HIDDEN_PROJECTS = {"pedidos-hexagonal"}
+HIDDEN_PROJECTS = {"pedidos-hexagonal", "spring-security-jwt"}
 
 
 def main():

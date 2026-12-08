@@ -18,6 +18,7 @@ class SitePublicationTest(unittest.TestCase):
             projects = root / "projects"
             intro = projects / "hexagonal-architecture-intro"
             hidden = projects / "pedidos-hexagonal"
+            hidden_jwt = projects / "spring-security-jwt"
             files = {
                 intro / "README.md": "# Student starter",
                 intro / "pom.xml": "<project/>",
@@ -32,6 +33,9 @@ class SitePublicationTest(unittest.TestCase):
                 hidden / "index.html": "Implemented example",
                 hidden / "project-data.js": "Implemented source",
                 hidden / "pedidos-hexagonal.zip": "Old download",
+                hidden_jwt / "baseline/src/main/java/App.java": "class App {}",
+                hidden_jwt / "solution/src/main/java/Jwt.java": "class Jwt {}",
+                hidden_jwt / "teacher/TEACHER_GUIDE.md": "Instructor-only JWT guide",
             }
             for path, content in files.items():
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -48,6 +52,7 @@ class SitePublicationTest(unittest.TestCase):
             self.assertTrue((published / "index.html").is_file())
             self.assertIn("project-data.js?v=", (published / "index.html").read_text())
             self.assertFalse((output / "projects/pedidos-hexagonal").exists())
+            self.assertFalse((output / "projects/spring-security-jwt").exists())
             self.assertFalse((published / "TEACHER_GUIDE.md").exists())
             self.assertNotIn("Instructor-only solution", (published / "project-data.js").read_text())
             with zipfile.ZipFile(io.BytesIO((published / "hexagonal-architecture-intro.zip").read_bytes())) as bundle:

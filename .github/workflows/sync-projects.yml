@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'spring-introduccion/**'
+      - 'projects/hexagonal-architecture-intro/**'
       - 'projects/java-g19-intro/**'
       - 'projects/poo/**'
       - 'projects/tienda-mysql/**'
@@ -31,6 +32,9 @@ jobs:
           - source: spring-introduccion
             repo: Brianmax/spring-introduccion-g19
             secret_name: DEPLOY_KEY_SPRING_INTRODUCCION_G19
+          - source: projects/hexagonal-architecture-intro
+            repo: Brianmax/hexagonal-architecture-intro-g19
+            secret_name: DEPLOY_KEY_HEXAGONAL_ARCHITECTURE_INTRO_G19
           - source: projects/java-g19-intro
             repo: Brianmax/java-g19-intro
             secret_name: DEPLOY_KEY_JAVA_G19_INTRO
