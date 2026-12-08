@@ -5,14 +5,14 @@ import ports.in.PedidoPortIn;
 
 import java.util.List;
 import java.util.Optional;
-
 public class PedidoPortInImpl implements PedidoPortIn {
     @Override
     public PedidoModel crear(int totalSoles) {
-        // pedido debe ser mayor que 0
-        // pedido maxiomo 5000
-        // si el peido es mayor que 2000 entonces aplicamos envio gratis
-        // llamar al puerto de salida enviando la informacion
+        if(totalSoles > 0) {
+            throw new ArithmeticException("Numero no valido");
+        }
+        PedidoModel pedidoModel = new PedidoModel();
+
         return null;
     }
 
