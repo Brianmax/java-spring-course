@@ -12,4 +12,5 @@ public interface PedidoPortIn {
     List<PedidoModel> listarPedidos();
     Optional<PedidoModel> cancelarPedido(String id);
     Optional<PedidoModel> entregarPedido(String id);
+    Optional<PedidoModel> buscarPorNombre(String nombre);
 }

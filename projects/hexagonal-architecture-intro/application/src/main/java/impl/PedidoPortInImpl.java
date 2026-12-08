@@ -35,4 +35,9 @@ public class PedidoPortInImpl implements PedidoPortIn {
     public Optional<PedidoModel> entregarPedido(String id) {
         return Optional.empty();
     }
+
+    @Override
+    public Optional<PedidoModel> buscarPorNombre(String nombre) {
+        return Optional.empty();
+    }
 }
