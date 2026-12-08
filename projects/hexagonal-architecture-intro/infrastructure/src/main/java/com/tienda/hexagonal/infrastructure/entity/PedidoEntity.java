@@ -1,13 +1,17 @@
 package com.tienda.hexagonal.infrastructure.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import model.EstadoPedido;
 
 import java.util.Date;
 import java.util.UUID;
 
 @Entity
-@Table
+@Table(name = "pedido")
+@Getter
+@Setter
 public class PedidoEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -19,10 +23,10 @@ public class PedidoEntity {
     @Column(name = "estado_pedio")
     private EstadoPedido estadoPedido;
 
-    private boolean rembolsado;
+    private boolean rembolsado = false;
 
     @Column(name = "fecha_creacion")
-    private Date fechaCreacion;
+    private Date fechaCreacion = new Date();
 
     @Column(name = "fecha_modificacion")
     private Date fechaModificacion;

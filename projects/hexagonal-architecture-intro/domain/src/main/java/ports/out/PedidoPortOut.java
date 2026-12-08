@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface PedidoPortOut {
-    PedidoModel crearOut(int totalSoles);
+    PedidoModel crearOut(PedidoModel pedidoModel);
     Optional<PedidoModel> buscarPorIdOut(String id);
     List<PedidoModel> listarPedidosOut();
     Optional<PedidoModel> cancelarPedidoOut(String id);

@@ -1,19 +1,28 @@
 package impl;
 
+import model.EstadoPedido;
 import model.PedidoModel;
 import ports.in.PedidoPortIn;
+import ports.out.PedidoPortOut;
 
 import java.util.List;
 import java.util.Optional;
 public class PedidoPortInImpl implements PedidoPortIn {
+    private final PedidoPortOut pedidoPortOut;
+
+    public PedidoPortInImpl(PedidoPortOut pedidoPortOut) {
+        this.pedidoPortOut = pedidoPortOut;
+    }
+
     @Override
     public PedidoModel crear(int totalSoles) {
-        if(totalSoles > 0) {
+        if(totalSoles < 0) {
             throw new ArithmeticException("Numero no valido");
         }
         PedidoModel pedidoModel = new PedidoModel();
-
-        return null;
+        pedidoModel.setTotalSoles(totalSoles);
+        pedidoModel.setEstadoPedido(EstadoPedido.EN_PREPARACION);
+        return pedidoPortOut.crearOut(pedidoModel);
     }
 
     @Override
