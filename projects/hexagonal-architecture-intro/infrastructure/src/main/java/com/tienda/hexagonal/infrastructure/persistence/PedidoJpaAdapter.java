@@ -1,21 +1,22 @@
 package com.tienda.hexagonal.infrastructure.persistence;
 
 import com.tienda.hexagonal.infrastructure.entity.PedidoEntity;
-import com.tienda.hexagonal.infrastructure.repository.PedidoRepository;
+import com.tienda.hexagonal.infrastructure.repository.PedidoRepositoryMongo;
 import model.PedidoModel;
 import org.springframework.stereotype.Service;
 import ports.out.PedidoPortOut;
 
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
     @Service
 public class PedidoJpaAdapter implements PedidoPortOut {
-    private final PedidoRepository pedidoRepository;
+//    private final PedidoRepository pedidoRepository;
+    private final PedidoRepositoryMongo pedidoRepositoryMongo;
 
-    public PedidoJpaAdapter(PedidoRepository pedidoRepository) {
-        this.pedidoRepository = pedidoRepository;
+    public PedidoJpaAdapter(PedidoRepositoryMongo pedidoRepositoryMongo) {
+//        this.pedidoRepository = pedidoRepository;
+        this.pedidoRepositoryMongo = pedidoRepositoryMongo;
     }
 
     @Override
@@ -24,7 +25,7 @@ public class PedidoJpaAdapter implements PedidoPortOut {
         pedidoEntity.setTotalSoles(pedidoModel.getTotalSoles());
         pedidoEntity.setEstadoPedido(pedidoModel.getEstadoPedido());
 
-        pedidoRepository.save(pedidoEntity);
+        pedidoRepositoryMongo.save(pedidoEntity);
         pedidoModel.setId(pedidoEntity.getId());
         return pedidoModel;
     }
