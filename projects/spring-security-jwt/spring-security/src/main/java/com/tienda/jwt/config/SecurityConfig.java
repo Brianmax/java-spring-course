@@ -1,23 +1,26 @@
 package com.tienda.jwt.config;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
-import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.*;
 import org.springframework.security.web.SecurityFilterChain;
 
 import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
+
+import java.util.Base64;
 
 @Configuration
 public class SecurityConfig {
@@ -35,6 +38,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/products/**").authenticated()
                         .anyRequest().denyAll()
                 )
+                .oauth2ResourceServer(oauth->oauth.jwt(Customizer.withDefaults()))
                 .build();
     }
 
@@ -60,7 +64,22 @@ public class SecurityConfig {
     }
 
     @Bean
-    JwtEncoder jwtEncoder(SecretKey key) {
-        return new NimbusJwtEncoder(new ImmutableSecret<>(key));
+    JwtEncoder jwtEncoder(@Value("${app.jwt.secret-b64}") String key) {
+        byte[] secretKey = Base64.getDecoder().decode(key);
+        SecretKey secret = new SecretKeySpec(secretKey, "HmacSHA256");
+        return new NimbusJwtEncoder(new ImmutableSecret<>(secret));
+    }
+
+    @Bean
+    JwtDecoder jwtDecoder(
+            @Value("${app.jwt.issuer}") String issuer,
+            @Value("${app.jwt.secret-b64}")String key) {
+        byte[] secretKey = Base64.getDecoder().decode(key);
+        SecretKey secret = new SecretKeySpec(secretKey, "HmacSHA256");
+        NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(secret)
+                .macAlgorithm(MacAlgorithm.HS256)
+                .build();
+        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(issuer));
+        return decoder;
     }
 }

@@ -35,6 +35,6 @@ public class AuthService {
                 .build();
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
         Jwt token = encoder.encode(JwtEncoderParameters.from(header, payload));
-        return new LoginResponse(token.toString(), "Bearer", "300");
+        return new LoginResponse(token.getTokenValue(), "Bearer", "300");
     }
 }

@@ -1,6 +1,8 @@
 package com.tienda.jwt.entities;
 
 import jakarta.persistence.*;
+import org.jspecify.annotations.Nullable;
+import org.springframework.security.core.userdetails.User;
 
 import java.util.UUID;
 
@@ -13,6 +15,13 @@ public class UserApp {
 
     private String username;
     private String password;
+
+    public UserApp(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    public UserApp() {}
 
     public UUID getId() {
         return id;

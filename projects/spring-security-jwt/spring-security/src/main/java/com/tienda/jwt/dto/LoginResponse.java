@@ -10,4 +10,16 @@ public class LoginResponse {
         this.tokenType = tokenType;
         this.expiresIn = expiresIn;
     }
+
+    public String getAccessToken() {
+        return accessToken;
+    }
+
+    public String getTokenType() {
+        return tokenType;
+    }
+
+    public String getExpiresIn() {
+        return expiresIn;
+    }
 }

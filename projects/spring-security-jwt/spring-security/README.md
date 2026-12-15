@@ -1,8 +1,8 @@
-# API de productos (base técnica)
+# API de productos con Spring Security y JWT
 
-Este proyecto ejecuta una API de lectura de productos con Java 21, Spring Boot 4.1.2, Spring MVC, Spring Data JPA y PostgreSQL. Incluye el catálogo inicial con identificadores estables. Los endpoints no requieren autenticación y no implementan emisión ni validación de tokens.
+Este proyecto ejecuta una API de lectura de productos con Java 21, Spring Boot 4.1.2, Spring MVC, Spring Data JPA y PostgreSQL. Incluye el catálogo inicial con identificadores estables, autenticación con usuarios persistidos y contraseñas BCrypt, emisión de JWT y validación de tokens para acceder a los productos.
 
-El código está organizado en `controller` (rutas HTTP), `service` (consulta de productos), `repository` (persistencia) y `entities` (modelo JPA). `JwtApplication` y la configuración de los productos iniciales están en el paquete raíz.
+El código está organizado en `controller` (rutas HTTP), `service` (productos y autenticación), `repository` (persistencia), `entities` (modelo JPA), `dto` (datos de login) y `config` (seguridad y usuario inicial). `JwtApplication` y la configuración de los productos iniciales están en el paquete raíz.
 
 ## Requisitos
 
@@ -14,7 +14,7 @@ Cada estudiante o copia de trabajo necesita una base PostgreSQL **nueva, vacía,
 
 Antes de iniciar, solicita al administrador el nombre de tu base dedicada y credenciales propias con permiso para crear y actualizar tablas en ella. Si no existe una base asignada, pide al administrador que la cree en el servicio autorizado junto con un usuario exclusivo para esa base. No crees contenedores ni ejecutes comandos de creación o concesión de permisos en una base compartida sin autorización.
 
-Hibernate usa `ddl-auto=update`: crea o ajusta la tabla `products` y no elimina filas. La aplicación inserta los productos iniciales únicamente cuando esa tabla está vacía.
+Hibernate usa `ddl-auto=update`: crea o ajusta las tablas de productos y usuarios y no elimina filas. La aplicación inserta los productos iniciales únicamente cuando su tabla está vacía. También crea el usuario `george123` si no existe, almacenando un hash BCrypt de `app.demo.password`; cambiar esta propiedad no actualiza la contraseña de un usuario existente.
 
 ## Configuración de conexión
 
@@ -28,6 +28,8 @@ Como en `spring-introduccion`, `application.properties` incluye valores locales 
 | `SERVER_PORT` | Puerto HTTP opcional; predeterminado `8080`. |
 
 En una terminal o configuración de ejecución de IntelliJ IDEA, define `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` con los valores asignados a tu propia base si no usas los valores locales de ejemplo. Puedes definir `SERVER_PORT=8080` o usar el puerto predeterminado. No incluyas contraseñas reales en comandos guardados, archivos versionados ni capturas.
+
+`application.properties` incluye valores de prueba para `app.jwt.secret-b64`, `app.jwt.issuer`, `app.demo.username` y `app.demo.password`. El usuario inicial es `george123` y su contraseña de prueba es `123456`.
 
 El usuario PostgreSQL necesita permisos de lectura/escritura y creación/actualización de tablas en la base asignada. Si el servidor no inicia, revisa que PostgreSQL esté disponible, la base exista y las variables de conexión correspondan a esa base.
 
@@ -45,7 +47,8 @@ Para ejecución desde IntelliJ IDEA, abre `spring-security/pom.xml` como proyect
 
 ## API disponible
 
-- `GET /api/products`: devuelve el catálogo ordenado por identificador (productos 1–3).
-- `GET /api/products/{id}`: devuelve el producto existente; un identificador inexistente produce HTTP 404.
+- `POST /api/auth/login`: recibe `username` y `password` en un JSON y devuelve `accessToken`, `tokenType` y `expiresIn`. El token dura 300 segundos y su emisor es `jwt-spring-security`.
+- `GET /api/products`: requiere un JWT y devuelve el catálogo ordenado por identificador (productos 1–3).
+- `GET /api/products/{id}`: requiere un JWT y devuelve el producto existente; un identificador inexistente produce HTTP 404.
 
-La ruta raíz `/` no está implementada y por ello responde HTTP 404. Las rutas de productos no tienen autenticación. La colección de verificación técnica está fuera de este directorio.
+Para consultar productos, envía el token recibido en la cabecera `Authorization: Bearer <accessToken>`. Spring Security valida su firma, vigencia y emisor. La ruta raíz `/` no está habilitada. La colección de verificación técnica está fuera de este directorio.

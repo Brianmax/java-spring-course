@@ -1,0 +1,27 @@
+package com.tienda.jwt.config;
+
+import com.tienda.jwt.entities.UserApp;
+import com.tienda.jwt.repository.UserAppRepository;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+
+@Configuration
+public class UserConfiguration {
+    @Bean
+    CommandLineRunner seedUser(UserAppRepository users, PasswordEncoder encoder,
+                               @Value("${app.demo.username}") String username,
+                               @Value("${app.demo.password}") String password) {
+        return args -> {
+            if (password == null || password.isBlank()) {
+                throw new IllegalStateException("DEMO_PASSWORD must be configured");
+            }
+
+            users.findByUsername(username)
+                    .orElseGet(() -> users.save(new UserApp(username, encoder.encode(password))));
+        };
+    }
+}
