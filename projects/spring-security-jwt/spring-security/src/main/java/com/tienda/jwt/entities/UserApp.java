@@ -16,9 +16,14 @@ public class UserApp {
     private String username;
     private String password;
 
-    public UserApp(String username, String password) {
+    @ManyToOne
+    @JoinColumn(name = "role_id")
+    private Role role;
+
+    public UserApp(String username, String password, Role role) {
         this.username = username;
         this.password = password;
+        this.role = role;
     }
 
     public UserApp() {}

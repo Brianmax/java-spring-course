@@ -13,7 +13,6 @@ public class Product {
     private Integer id;
     private String name;
     private BigDecimal price;
-
     protected Product() {
     }
 
